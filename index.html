@@ -11,10 +11,13 @@
     <meta property="og:url" content="https://teddytoymatch.com">
     <meta property="og:image" content="https://teddytoymatch.com/assets/game/teddy-puzzle-art.png">
     <meta name="theme-color" content="#170d23">
+    <link rel="canonical" href="https://teddytoymatch.com/">
+    <meta name="apple-itunes-app" content="app-id=6774041961">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Teddy Dreams home">
         <img src="assets/game/app-icon.png" alt="" aria-hidden="true">
@@ -25,6 +28,7 @@
         <a href="#screenshots">Screenshots</a>
         <a href="#bonuses">Bonuses</a>
         <a href="#worlds">Worlds</a>
+        <a href="#accessibility">Accessibility</a>
         <a href="beta/">Android Beta</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -35,7 +39,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-media" aria-label="Teddy Dreams artwork">
           <div class="phone-showcase">
-            <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Teddy Dreams gameplay screen showing teddy bear matching goals and the puzzle board.">
+            <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Teddy Dreams gameplay screen showing teddy bear matching goals and the puzzle board." fetchpriority="high" decoding="async">
           </div>
           <img class="hero-art" src="assets/game/teddy-puzzle-art.png" alt="Teddy Dreams cozy puzzle artwork with teddy bears and bedtime toys.">
           <div class="floating-tile tile-one"><img src="assets/game/golden-bear.png" alt=""></div>
@@ -45,14 +49,14 @@
         <div class="hero-copy">
           <p class="eyebrow">Cozy puzzle adventure for iPhone and iPad</p>
           <h1 id="hero-title">Teddy Dreams</h1>
-          <p class="hero-lede">Swap teddy bears, create soft bedtime bonuses, clear dreamy obstacles, and help Teddy carry the tiny light through a playful level map.</p>
+          <p class="hero-lede">Match colorful teddy bears, set up magical bonus combos, and help Teddy bring light to a cozy dream world. Play a quick puzzle, try a daily challenge, or follow the dream map at your own pace.</p>
           <div class="hero-actions">
             <a class="store-button" href="https://apps.apple.com/us/app/teddy-toy-match/id6774041961" aria-label="Download Teddy Dreams on the App Store">
               <span>Download on the</span>
               <strong>App Store</strong>
             </a>
             <a class="button secondary" href="beta/">Join the Android beta</a>
-            <a class="button secondary" href="#play">See how it plays</a>
+            <a class="button secondary" href="#screenshots">Explore real gameplay</a>
           </div>
         </div>
       </section>
@@ -82,7 +86,7 @@
         </div>
         <div class="play-layout">
           <figure class="feature-shot">
-            <img src="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" alt="Teddy Dreams gravity and obstacle level with teddy bears, blockers, and goals.">
+            <img src="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" alt="Teddy Dreams gravity and obstacle level with teddy bears, blockers, and goals." loading="lazy" decoding="async">
           </figure>
           <div class="play-notes">
             <article>
@@ -101,54 +105,75 @@
               <p>Some levels flip gravity so bears fall sideways, upward, or rotate after big bonus moments.</p>
             </article>
           </div>
-        <article><h3>Play with VoiceOver</h3><p>Hear board tiles, use VoiceOver actions to swap bears, and receive spoken updates about goals and remaining moves.</p></article></div>
+        </div>
       </section>
 
       <section id="screenshots" class="section screenshots-section" aria-labelledby="screenshots-title">
         <div class="section-heading compact">
-          <p class="eyebrow">Real app screens</p>
-          <h2 id="screenshots-title">A cozy puzzle world shown straight from the iPhone build.</h2>
+          <p class="eyebrow">Real iPhone screenshots</p>
+          <h2 id="screenshots-title">Find your favorite way to dream.</h2>
+          <p>Explore ten existing app screenshots, from the first match to the special modes. Select any image to open its full available size. The images illustrate gameplay and may differ from the current App Store build.</p>
         </div>
-        <div class="screenshot-rail" aria-label="Teddy Dreams App Store screenshots">
+        <div class="screenshot-rail" role="region" aria-label="Teddy Dreams app screenshots" tabindex="0">
           <figure>
-            <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Core teddy bear matching gameplay.">
-            <figcaption>Match teddy bears</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/01-gameplay.jpg" aria-label="Open screenshot: Match teddy bears">
+              <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Match teddy bears in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">01</span><strong>Match teddy bears</strong><span>Core matching gameplay: read the goal, plan a swap and collect the bears you need.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/02-bonus-combos.jpg" alt="Bonus combo gameplay with honey hearts and rockets.">
-            <figcaption>Bonus combos</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/02-bonus-combos.jpg" aria-label="Open screenshot: Create bonus combos">
+              <img src="assets/screenshots/app-store-web/02-bonus-combos.jpg" alt="Create bonus combos in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">02</span><strong>Create bonus combos</strong><span>Combine rockets, pillow pops and honey hearts for bigger clears.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" alt="Gravity and obstacles gameplay.">
-            <figcaption>Gravity twists</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" aria-label="Open screenshot: Change the direction">
+              <img src="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" alt="Change the direction in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">03</span><strong>Change the direction</strong><span>Solve puzzles with playful gravity and obstacles.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/04-dream-map.jpg" alt="Dream map progress after a completed level.">
-            <figcaption>Dream map</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/04-dream-map.jpg" aria-label="Open screenshot: Explore the dream map">
+              <img src="assets/screenshots/app-store-web/04-dream-map.jpg" alt="Explore the dream map in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">04</span><strong>Explore the dream map</strong><span>Follow Teddy as you complete levels and unlock new chapters.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/05-teddy-styles.jpg" alt="Unlockable teddy style collection screen.">
-            <figcaption>Teddy styles</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/05-teddy-styles.jpg" aria-label="Open screenshot: Collect teddy styles">
+              <img src="assets/screenshots/app-store-web/05-teddy-styles.jpg" alt="Collect teddy styles in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">05</span><strong>Collect teddy styles</strong><span>Discover unlockable styles and useful perks.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/06-daily-challenge.jpg" alt="Daily challenge level with fixed puzzle.">
-            <figcaption>Daily challenge</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/06-daily-challenge.jpg" aria-label="Open screenshot: Try a daily challenge">
+              <img src="assets/screenshots/app-store-web/06-daily-challenge.jpg" alt="Try a daily challenge in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">06</span><strong>Try a daily challenge</strong><span>Return for a fresh puzzle and build a win streak.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/07-level-complete.jpg" alt="Level complete reward screen.">
-            <figcaption>Level rewards</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/07-level-complete.jpg" aria-label="Open screenshot: Celebrate a level win">
+              <img src="assets/screenshots/app-store-web/07-level-complete.jpg" alt="Celebrate a level win in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">07</span><strong>Celebrate a level win</strong><span>See your completed goals and rewards.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/08-obstacles.jpg" alt="Obstacle level with pillow blocks, toy boxes, and blanket knots.">
-            <figcaption>Soft obstacles</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/08-obstacles.jpg" aria-label="Open screenshot: Clear sleepy obstacles">
+              <img src="assets/screenshots/app-store-web/08-obstacles.jpg" alt="Clear sleepy obstacles in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">08</span><strong>Clear sleepy obstacles</strong><span>Work around pillow blocks, toy boxes and blanket knots.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/09-timer-streaks.jpg" alt="Timer and streak reward level.">
-            <figcaption>Streaks</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/09-timer-streaks.jpg" aria-label="Open screenshot: Chase a streak">
+              <img src="assets/screenshots/app-store-web/09-timer-streaks.jpg" alt="Chase a streak in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">09</span><strong>Chase a streak</strong><span>Try levels with changing goals and countdowns.</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/10-special-modes.jpg" alt="Special mode with falling stars.">
-            <figcaption>Special modes</figcaption>
+            <a class="screenshot-link" href="assets/screenshots/app-store-web/10-special-modes.jpg" aria-label="Open screenshot: Rescue falling stars">
+              <img src="assets/screenshots/app-store-web/10-special-modes.jpg" alt="Rescue falling stars in Teddy Dreams." loading="lazy" decoding="async">
+            </a>
+            <figcaption><span class="shot-index" aria-hidden="true">10</span><strong>Rescue falling stars</strong><span>Discover special puzzles with different rules.</span></figcaption>
           </figure>
         </div>
       </section>
@@ -184,18 +209,32 @@
         </div>
         <div class="world-grid">
           <figure>
-            <img src="assets/screenshots/app-store-web/04-dream-map.jpg" alt="Dream map progress from Teddy Dreams.">
+            <img src="assets/screenshots/app-store-web/04-dream-map.jpg" alt="Dream map progress from Teddy Dreams." loading="lazy" decoding="async">
             <figcaption>Dream Map</figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/05-teddy-styles.jpg" alt="Teddy styles collection from Teddy Dreams.">
+            <img src="assets/screenshots/app-store-web/05-teddy-styles.jpg" alt="Teddy styles collection from Teddy Dreams." loading="lazy" decoding="async">
             <figcaption>Teddy Styles</figcaption>
           </figure>
           <figure>
-            <img src="assets/screenshots/app-store-web/10-special-modes.jpg" alt="Special mode gameplay from Teddy Dreams.">
+            <img src="assets/screenshots/app-store-web/10-special-modes.jpg" alt="Special mode gameplay from Teddy Dreams." loading="lazy" decoding="async">
             <figcaption>Special Modes</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section id="accessibility" class="section accessibility-section" aria-labelledby="accessibility-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Play your way</p>
+          <h2 id="accessibility-title">A cozy puzzle should feel welcoming.</h2>
+          <p>Teddy Dreams supports VoiceOver gameplay. The app describes board bears and offers VoiceOver actions for swaps. Spoken turn feedback helps you follow the result of a move.</p>
+        </div>
+        <div class="accessibility-grid">
+          <article><h3>Explore the board</h3><p>Use VoiceOver to hear the bears on the puzzle board before deciding which to swap.</p></article>
+          <article><h3>Follow your goals</h3><p>Hear cleared items, goal progress and remaining moves after a turn.</p></article>
+          <article><h3>Choose your sound</h3><p>Turn music off in Settings if you prefer to hear VoiceOver more clearly.</p></article>
+        </div>
+        <p class="accessibility-note">Features can change between versions. For current device compatibility and accessibility details, check the <a href="https://apps.apple.com/us/app/teddy-toy-match/id6774041961">App Store listing</a> or <a href="mailto:Support@teddytoymatch.com">contact support</a>.</p>
       </section>
 
       <section id="contact" class="section final-cta" aria-labelledby="contact-title">

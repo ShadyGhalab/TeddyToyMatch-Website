@@ -1,6 +1,6 @@
-# Teddy Toy Match Website
+# Teddy Dreams Website
 
-Official static website for Teddy Toy Match, a cozy teddy bear puzzle adventure for iPhone and iPad.
+Official static website for Teddy Dreams (formerly Teddy Toy Match), a cozy teddy bear puzzle adventure for iPhone and iPad.
 
 Domain: https://teddytoymatch.com
 
@@ -38,3 +38,10 @@ All ten existing optimized store-derived phone screenshots are displayed in thei
 ### Personal invitation and optional testing adventure
 
 The personal developer message explains why honest testing helps the Android launch; the founding-tester invitation explicitly separates joining the Google Group from accepting the Google Play test. No reward, artificial scarcity, verified count or special entitlement is promised. The optional six game-specific activities (days 1, 3, 5, 7, 10 and 14) are suggestions, not extra conditions or verified progress. The feature-suggestion link opens a draft email, and the original feedback and enrollment links are unchanged. Teddy Dreams keeps its own game gallery and does not link to another game's browser preview. All copy lives in `scripts/beta-community.mjs`, including each supported language. No new remote services or analytics are introduced. The existing screenshot gallery, local enrollment checklist and calendar reminder remain in place.
+
+
+## Homepage screenshot and accessibility refresh (2026-11-30)
+
+The homepage uses the ten existing optimized App Store web JPEGs in `assets/screenshots/app-store-web/`. They are linked at full available size and displayed without cropping in the screenshot rail. All paths were checked against this repository. Accessibility copy follows the existing [app metadata](https://github.com/ShadyGhalab/Teddy-Bear-Puzzle-game/blob/main/fastlane/metadata/en-US/description.txt); unreleased Board Explorer, Settings accessibility fixes and version-specific changes are not promoted as shipping features. The app's 2.0.1 release note requires native verification before distribution. The larger new PNGs in the app repository have not been transferred or visually reviewed here.
+
+Preview with `python3 -m http.server 8765` and inspect the homepage at desktop and mobile widths, keyboard navigation, screenshot opening and image fit. Existing Android beta links, privacy and support remain unchanged. No live release or deployment is implied.
