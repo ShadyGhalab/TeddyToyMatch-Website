@@ -875,3 +875,24 @@ html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
 .demo-next .demo-replay-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .85rem;margin:.5rem .35rem 0 0;border:1px solid #ffd467;border-radius:8px;background:#392347;color:#fff3db;font:700 .88rem/1.35 system-ui;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
 .demo-next .demo-replay-button:focus-visible,.demo-next :is(h3,h4)[tabindex="-1"]:focus-visible{outline:3px solid #ffd467;outline-offset:3px}
 @media(max-width:480px){.demo-next .demo-replay-button{width:100%;margin-right:0}}
+
+
+/* Editorial refinement: a warm bedtime-story opening and chapter rhythm. */
+.hero .hero-copy{min-width:0}
+.hero .hero-copy h1{font-family:Georgia,"Times New Roman",serif;line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+.hero .bedtime-tagline{color:#ffd467;line-height:1.3;margin-bottom:.6rem}
+.hero .hero-lede{font-size:clamp(1rem,1.65vw,1.22rem);line-height:1.7;color:#f1dfed;font-weight:500;max-width:52ch}
+.hero .hero-actions{gap:.65rem;margin-top:1.5rem}
+.hero .demo-hero-link{background:#392347;color:#fff4d8;border-color:#ffd467}
+.quick-signals{gap:clamp(.75rem,2vw,1.2rem)}
+.quick-signals>div{min-width:0;border:1px solid #ffd46766;border-radius:20px;padding:clamp(1rem,2.5vw,1.6rem);background:#2c1939;box-shadow:0 7px 0 #12091c}
+.quick-signals>div:nth-child(2){background:#35203e;border-color:#ff85b377}
+.quick-signals>div:nth-child(3){background:#1b303a;border-color:#6ee6cb77}
+.quick-signals>div>span{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;border:1px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-size:.95rem}
+.quick-signals>div:nth-child(2)>span{color:#ffb2d1}.quick-signals>div:nth-child(3)>span{color:#9df2dd}
+.quick-signals strong{font-family:Georgia,serif;font-size:clamp(1.15rem,2.3vw,1.5rem);line-height:1.25;color:#fff4d8;margin:.75rem 0 .45rem}
+.quick-signals p,.play-notes article p{color:#e8d6e5;line-height:1.6;font-size:.95rem}
+.play-notes article{border-radius:16px;border-color:#b98cff55;background:#25152e;padding:clamp(1rem,2vw,1.5rem)}
+main .section-heading h2{line-height:1.12;text-wrap:balance;max-width:25ch}
+main .section-heading>p:not(.eyebrow){line-height:1.65;max-width:65ch}
+@media(max-width:600px){main .section-heading h2{font-size:clamp(1.8rem,8vw,2.7rem)}.quick-signals>div{padding:1rem}.hero .hero-lede{font-size:1rem}}
