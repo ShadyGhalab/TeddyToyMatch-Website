@@ -708,3 +708,35 @@ footer {
 .world-grid img, .feature-shot img { object-fit: contain; }
 @media (max-width: 700px) { .accessibility-grid { grid-template-columns: 1fr; } .screenshot-rail { grid-auto-columns: minmax(0,82%); } }
 @media (prefers-reduced-motion: reduce) { .screenshot-rail { scroll-behavior: auto; } }
+
+/* Bedtime storybook — let the original game illustration shine. */
+body{background:radial-gradient(ellipse at 18% 8%,#402044 0,transparent 36rem),radial-gradient(ellipse at 85% 24%,#2b234c 0,transparent 32rem),linear-gradient(#11091a,#25132f 55%,#0e0818)}
+.hero-media{isolation:isolate}.hero-media::before{content:"";position:absolute;inset:8% 2%;z-index:-1;background:radial-gradient(ellipse,#f3b35c28,transparent 70%);border-radius:50%}
+.hero-art{opacity:1;transform:translate(-17%,-6%) rotate(-5deg);width:min(77%,510px);border:2px solid #ffcf8866;box-shadow:0 24px 60px #0006}
+.phone-showcase{transform:translate(24%,9%) rotate(3deg);border-color:#ffd46777;background:linear-gradient(145deg,#8b5e3b,#22122a 56%);width:min(43vw,18rem)}
+.phone-showcase::before{display:none}.phone-showcase img{aspect-ratio:auto;height:auto;object-fit:contain}
+.hero h1{font-family:Georgia,"Times New Roman",serif;color:#fff4dc;text-shadow:0 4px 0 #673b53;letter-spacing:-.04em}
+.bedtime-tagline{color:#ffd467;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.3rem,2.4vw,2rem);font-style:italic;margin-bottom:.75rem}
+.quick-signals div{border-radius:22px;border-color:#ffd46738;background:linear-gradient(145deg,#352044,#21112c)}
+.dream-guide{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(2rem,5vw,4rem);align-items:start;border-top:1px solid #ffd46740}
+.dream-guide-intro>p:last-child{color:var(--muted);max-width:42ch}
+.dream-guide-grid{display:grid;gap:.85rem}
+.dream-guide-grid details{border:1px solid #ffd46755;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#39213e,#23152f)}
+.dream-guide-grid summary{display:flex;align-items:center;gap:1rem;padding:1rem;cursor:pointer;list-style:none}
+.dream-guide-grid summary::-webkit-details-marker{display:none}
+.dream-guide-grid summary img,.dream-guide-icon{flex:0 0 52px;width:52px;height:52px;object-fit:contain}
+.dream-guide-icon{display:grid;place-items:center;border:1px solid #ffd46777;background:#44294e;border-radius:14px;color:#ffd467;font-size:2rem}
+.dream-guide-icon.heart{color:#ff95b7}
+.dream-guide-grid summary strong,.dream-guide-grid summary small{display:block}
+.dream-guide-grid summary small{color:var(--muted);margin-top:.25rem}
+.dream-guide-plus{margin-left:auto;color:var(--gold);font-size:1.55rem;font-weight:800}.dream-guide-grid details[open] .dream-guide-plus{transform:rotate(45deg)}
+.dream-guide-grid details>p{margin:0;padding:0 1.2rem 1rem;color:var(--muted)}
+.match-pattern{display:grid;grid-auto-flow:column;grid-auto-columns:32px;gap:5px;padding:0 1.2rem 1.2rem;justify-content:start}
+.match-pattern span{display:block;width:32px;height:32px;border-radius:10px;background:#ffbc76;border:2px solid #ffe4ab;box-shadow:0 3px 0 #a7653f}
+.match-t{grid-auto-flow:row;grid-template-columns:repeat(3,32px)}.match-t span:nth-child(4),.match-t span:nth-child(5){grid-column:2}
+.dream-guide-grid summary:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+.screenshot-rail figure{border-color:#c49b6955;background:#2c1939;border-radius:20px}
+.screenshot-rail figcaption{background:#2c1939}
+@media(max-width:900px){.hero-media{min-height:clamp(24rem,82vw,38rem)}.hero-art{width:min(72%,440px);transform:translate(-15%,-5%) rotate(-4deg)}.phone-showcase{width:min(48vw,17rem);min-width:0;transform:translate(22%,8%) rotate(3deg)}.dream-guide{grid-template-columns:1fr}}
+@media(max-width:560px){.hero-media{min-height:clamp(22rem,90vw,30rem)}.phone-showcase{width:min(48vw,14rem)}.floating-tile{width:clamp(3.75rem,13vw,5.25rem);padding:.5rem}}
+@media(prefers-reduced-motion:reduce){.dream-guide-plus{transition:none}}
