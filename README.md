@@ -45,3 +45,16 @@ The personal developer message explains why honest testing helps the Android lau
 The homepage uses the ten existing optimized App Store web JPEGs in `assets/screenshots/app-store-web/`. They are linked at full available size and displayed without cropping in the screenshot rail. All paths were checked against this repository. Accessibility copy follows the existing [app metadata](https://github.com/ShadyGhalab/Teddy-Bear-Puzzle-game/blob/main/fastlane/metadata/en-US/description.txt); unreleased Board Explorer, Settings accessibility fixes and version-specific changes are not promoted as shipping features. The app's 2.0.1 release note requires native verification before distribution. The larger new PNGs in the app repository have not been transferred or visually reviewed here.
 
 Preview with `python3 -m http.server 8765` and inspect the homepage at desktop and mobile widths, keyboard navigation, screenshot opening and image fit. Existing Android beta links, privacy and support remain unchanged. No live release or deployment is implied.
+
+
+## Local-only website validation
+
+To conserve GitHub Actions minutes, this website has no repository-defined CI workflows. Run the existing checks locally when needed:
+
+```sh
+node scripts/generate-beta.mjs --check
+node --test tests/beta-portal.test.mjs tests/beta-interaction.test.mjs
+python3 -m http.server 8765
+```
+
+Preview at http://localhost:8765. The existing hosting configuration is unchanged; GitHub-managed Pages publishing, if configured separately, is not controlled by this removed validation workflow.
