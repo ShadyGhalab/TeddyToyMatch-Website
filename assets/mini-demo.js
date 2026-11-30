@@ -3,6 +3,28 @@
 const root=document.querySelector('[data-game="match"]'); if(!root)return;
 const cells=[...root.querySelectorAll('[data-cell]')], status=root.querySelector('.web-demo-status'), progress=root.querySelector('[data-progress]'), score=root.querySelector('[data-score]');
 const boards=[["A","B","A","C","B","C","B","A","D","A","A","C","C","B","D","B"],["B","A","C","D","C","A","B","A","B","D","B","C","D","A","C","A"],["A","B","C","D","B","A","C","D","C","D","B","A","A","B","C","D"]], names=["Golden bear","Button bear","Pillow bear","Moon bear"], symbols=["Golden","Button","Pillow","Moon"];
+
+/* A UTC-day remix of the existing solvable boards, not a new native level. */
+const baseBoards=boards.map(b=>b.slice());let dailyDate=null;
+const dailyButton=document.createElement('button');dailyButton.type='button';dailyButton.textContent='Start daily remix (resets puzzles)';
+dailyButton.setAttribute('aria-pressed','false');root.querySelector('[data-reset]').before(dailyButton);
+function remixBoards(day){
+ const order=((day%baseBoards.length)+baseBoards.length)%baseBoards.length;
+ const variant=((day%8)+8)%8;
+ return baseBoards.map((_,index)=>{
+   const source=baseBoards[(index+order)%baseBoards.length],target=Array(16);
+   source.forEach((value,i)=>{let r=Math.floor(i/4),c=i%4;if(variant>=4)c=3-c;for(let t=0;t<variant%4;t++){[r,c]=[c,3-r];}target[r*4+c]=value;});
+   return target;
+ });
+}
+dailyButton.addEventListener('click',()=>{
+ if(dailyDate){dailyDate=null;boards.splice(0,boards.length,...baseBoards.map(b=>b.slice()));}
+ else{const now=new Date();dailyDate=now.toISOString().slice(0,10);boards.splice(0,boards.length,...remixBoards(Math.floor(now.getTime()/86400000)));}
+ dailyButton.setAttribute('aria-pressed',String(!!dailyDate));
+ dailyButton.textContent=dailyDate?'Exit daily remix (resets puzzles)':'Start daily remix (resets puzzles)';
+ root.querySelector('[data-reset]').click();
+ status.textContent=dailyDate?'Daily remix '+dailyDate+' (UTC). Existing puzzles in a different arrangement. '+status.textContent:status.textContent;
+});
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], attempts=0, hintUses=0;
 const hintButton=root.querySelector('[data-hint]'),result=root.querySelector('[data-demo-result]');const recap=document.createElement('p');result.querySelector('h4').after(recap);
@@ -21,6 +43,28 @@ function swap(board,a,b){if(!adjacent(a,b))return null;const next=board.slice();
 cells.forEach((cell,i)=>cell.addEventListener('click',()=>{if(done)return;hints=[];if(!selected.length){selected=[i];render('Now choose an adjacent bear.');return}const first=selected[0];if(first===i){selected=[];render('Choose a bear to start.');return}if(!adjacent(first,i)){selected=[i];render('Choose a neighbor of this bear.');return}attempts++;if(swap(boards[round],first,i)){advance();return}selected=[];render('That swap does not make a match. Try another pair.');}));
 cells.forEach((cell,i)=>cell.addEventListener('keydown',event=>{const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[event.key];if(delta===undefined||done)return;event.preventDefault();const n=i+delta;if(n>=0&&n<16&&adjacent(i,n))cells[n].focus();}));
 hintButton.addEventListener('click',()=>{if(done)return;let b=boards[round],pair=null;for(let i=0;i<16&&!pair;i++)for(let k=i+1;k<16;k++)if((!selected.length||[i,k].includes(selected[0]))&&swap(b,i,k)){pair=[i,k];break;}if(!pair){selected=[];for(let i=0;i<16&&!pair;i++)for(let k=i+1;k<16;k++)if(swap(b,i,k)){pair=[i,k];break;}}if(!pair)return;hintUses++;hints=pair;const label=i=>names[b[i].charCodeAt(0)-65]+' at row '+(Math.floor(i/4)+1)+', column '+(i%4+1);render('Hint: swap '+label(pair[0])+' with '+label(pair[1])+'.');});
+
+/* Explicit, local challenge sharing. Never publish automatically. */
+{
+ const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
+ button.type='button';button.textContent="Share puzzle challenge";button.className="demo-hint";
+ feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+ fallback.readOnly=true;fallback.rows=4;fallback.hidden=true;fallback.setAttribute('aria-label',"Puzzle challenge text");
+ fallback.style.width='100%';fallback.style.boxSizing='border-box';
+ result.append(button,feedback,fallback);
+ let busy=false;
+ button.addEventListener('click',async()=>{
+   if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
+   try{
+     let text=(()=>'Teddy Dreams browser puzzle: '+boards.length+' solved in '+attempts+' swaps, '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Select the daily remix to try it today.':'Classic puzzles. Can you solve them in fewer swaps?'))();
+     const url=new URL(window.location.href);url.search='';url.hash="#mini-demo";text+='\n'+url.href;
+     if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
+     try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
+     catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
+   }catch{feedback.textContent='Sharing is unavailable. Please try again.';}
+   finally{busy=false;}
+ });
+}
 render('Choose a bear, then a neighboring bear to swap.');
 })();
 /* Enhance existing image links only when native modal dialogs are available. */
