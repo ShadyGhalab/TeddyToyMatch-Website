@@ -686,3 +686,25 @@ footer {
     width: min(78vw, 19rem);
   }
 }
+
+/* Gallery and accessibility: preserve full portrait screenshots and bedtime palette. */
+.skip-link { position: absolute; top: .7rem; left: .7rem; transform: translateY(-160%); z-index: 100; background: var(--gold); color: var(--bg); padding: .8rem 1rem; border-radius: .6rem; font-weight: 800; }
+.skip-link:focus { transform: none; }
+#top, #accessibility, #screenshots { scroll-margin-top: 6rem; }
+.screenshot-rail { grid-auto-columns: minmax(15rem, 19rem); scrollbar-color: var(--gold) var(--bg-2); scroll-padding-inline: .35rem; padding-inline: .35rem; }
+.screenshot-link { display: block; padding: .55rem; background: #1a1025; }
+.screenshot-rail img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: .85rem; }
+.screenshot-rail figcaption { display: grid; gap: .4rem; align-content: start; font-weight: 500; line-height: 1.5; }
+.screenshot-rail figcaption strong { color: var(--ink); font-size: 1.12rem; }
+.screenshot-rail figcaption span:not(.shot-index) { color: var(--muted); font-size: .9rem; }
+.shot-index { font-size: .75rem; color: var(--gold); font-weight: 900; letter-spacing: .13em; }
+.screenshot-rail:focus-visible, .screenshot-link:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.accessibility-section { border-top: 1px solid var(--line); }
+.accessibility-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.accessibility-grid article { background: linear-gradient(150deg,#352044,#21112c); border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1rem,3vw,1.8rem); }
+.accessibility-grid h3 { margin: 0 0 .65rem; color: var(--gold); }
+.accessibility-grid p, .accessibility-note { color: var(--muted); line-height: 1.65; }
+.accessibility-note a { color: var(--gold); text-decoration: underline; text-underline-offset: .2em; }
+.world-grid img, .feature-shot img { object-fit: contain; }
+@media (max-width: 700px) { .accessibility-grid { grid-template-columns: 1fr; } .screenshot-rail { grid-auto-columns: minmax(0,82%); } }
+@media (prefers-reduced-motion: reduce) { .screenshot-rail { scroll-behavior: auto; } }
