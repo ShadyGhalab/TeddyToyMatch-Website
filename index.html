@@ -29,7 +29,7 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <header class="site-header" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Teddy Dreams home">
-        <img src="assets/game/app-icon.png" alt="" aria-hidden="true">
+        <img src="assets/game/app-icon.png" alt="" aria-hidden="true" decoding="async">
         <span>Teddy Dreams</span>
       </a>
       <button type="button" class="website-menu-toggle" id="website-menu-toggle" aria-controls="website-primary-links" aria-expanded="false" hidden>Explore menu</button>
@@ -50,11 +50,11 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-media" aria-label="Teddy Dreams artwork">
           <div class="phone-showcase">
-            <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Teddy Dreams gameplay screen showing teddy bear matching goals and the puzzle board." fetchpriority="high" decoding="async">
+            <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Teddy Dreams gameplay screen showing teddy bear matching goals and the puzzle board." fetchpriority="high" decoding="async" loading="eager">
           </div>
-          <img class="hero-art" src="assets/game/teddy-puzzle-art.png" alt="Teddy Dreams cozy puzzle artwork with teddy bears and bedtime toys.">
-          <div class="floating-tile tile-one"><img src="assets/game/golden-bear.png" alt=""></div>
-          <div class="floating-tile tile-two"><img src="assets/game/blanket-rocket.png" alt=""></div>
+          <img class="hero-art" src="assets/game/teddy-puzzle-art.png" alt="Teddy Dreams cozy puzzle artwork with teddy bears and bedtime toys." decoding="async">
+          <div class="floating-tile tile-one"><img src="assets/game/golden-bear.png" alt="" decoding="async" fetchpriority="low"></div>
+          <div class="floating-tile tile-two"><img src="assets/game/blanket-rocket.png" alt="" decoding="async" fetchpriority="low"></div>
         </div>
 
         <div class="hero-copy">
@@ -212,12 +212,12 @@
         </div>
         <div class="bonus-grid">
           <div class="bonus-card">
-            <img src="assets/game/blanket-rocket.png" alt="Blanket Rocket bonus icon.">
+            <img src="assets/game/blanket-rocket.png" alt="Blanket Rocket bonus icon." loading="lazy" decoding="async">
             <strong>Blanket Rocket</strong>
             <span>Clears a full line.</span>
           </div>
           <div class="bonus-card">
-            <img src="assets/game/golden-bear.png" alt="Golden teddy bear tile.">
+            <img src="assets/game/golden-bear.png" alt="Golden teddy bear tile." loading="lazy" decoding="async">
             <strong>Teddy Goals</strong>
             <span>Collect the bears each level asks for.</span>
           </div>
@@ -310,7 +310,7 @@
     </footer>
 <dialog class="shot-viewer" id="shot-viewer" aria-labelledby="shot-viewer-title">
   <div class="shot-viewer-header"><h2 id="shot-viewer-title">Screenshot preview</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div>
-  <div class="shot-viewer-stage"><img data-shot-image src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Match teddy bears in Teddy Dreams." loading="lazy" decoding="async"></div>
+  <div class="shot-viewer-stage"><img data-shot-image src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Match teddy bears in Teddy Dreams." loading="lazy" decoding="async"></div>
   <p data-shot-caption class="shot-viewer-caption"></p>
   <div class="shot-viewer-actions"><button type="button" data-shot-prev aria-label="Previous screenshot">← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next aria-label="Next screenshot">Next →</button><a data-shot-original href="assets/screenshots/app-store-web/01-gameplay.jpg">Open original image</a></div>
 </dialog>
