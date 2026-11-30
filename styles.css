@@ -786,3 +786,6 @@ main[id],main section[id]{scroll-margin-top:0}
 .web-demo-stage[data-game="match"] .web-demo-tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.web-demo-stage[data-game="match"] .web-demo-tile:not(:disabled):hover::before{transform:translateY(-2px);transition:transform .15s ease}}
 @media(max-width:420px){.web-demo-stage[data-game="match"] .web-demo-board{gap:5px;padding:.4rem}.web-demo-stage[data-game="match"] .web-demo-tile{border-radius:8px;padding:2px}}
+
+/* Mobile action layout and readable product previews. */
+.hero-actions a:focus-visible{outline:3px solid #ffd467;outline-offset:4px}.hero-actions a{min-height:44px}.screenshot-rail figure{scroll-snap-align:start}@media(max-width:480px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.hero-actions>a{width:100%;justify-content:center;box-sizing:border-box}.web-demo-stage[data-game="match"]{padding:.65rem}.web-demo-stage[data-game="match"] .web-demo-board{width:100%;box-sizing:border-box}.web-demo-stage[data-game="match"] .web-demo-tile span{font-size:.68rem}.screenshot-rail{scroll-snap-type:x proximity;scroll-padding-inline:1rem}}
