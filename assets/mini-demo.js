@@ -17,13 +17,22 @@ function remixBoards(day){
    return target;
  });
 }
-dailyButton.addEventListener('click',()=>{
- if(dailyDate){dailyDate=null;boards.splice(0,boards.length,...baseBoards.map(b=>b.slice()));}
- else{const now=new Date();dailyDate=now.toISOString().slice(0,10);boards.splice(0,boards.length,...remixBoards(Math.floor(now.getTime()/86400000)));}
+function setDaily(date){
+ dailyDate=date;
+ boards.splice(0,boards.length,...(date?remixBoards(Math.floor(Date.parse(date+'T00:00:00Z')/86400000)):baseBoards.map(b=>b.slice())));
  dailyButton.setAttribute('aria-pressed',String(!!dailyDate));
- dailyButton.textContent=dailyDate?'Exit daily remix (resets puzzles)':'Start daily remix (resets puzzles)';
+ dailyButton.textContent=dailyDate?'Exit '+dailyDate+' remix (resets puzzles)':'Start daily remix (resets puzzles)';
+}
+function validDate(value){
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+ const parsed=new Date(value+'T00:00:00Z');
+ return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===value;
+}
+try{const requested=new URL(window.location.href).searchParams.get('demo-date');if(validDate(requested))setDaily(requested);}catch{}
+dailyButton.addEventListener('click',()=>{
+ setDaily(dailyDate?null:new Date().toISOString().slice(0,10));
  root.querySelector('[data-reset]').click();
- status.textContent=dailyDate?'Daily remix '+dailyDate+' (UTC). Existing puzzles in a different arrangement. '+status.textContent:status.textContent;
+ if(dailyDate)status.textContent='Daily remix '+dailyDate+' (UTC). Existing puzzles in a different arrangement. '+status.textContent;
 });
 function adjacent(a,b){return Math.abs(Math.floor(a/4)-Math.floor(b/4))+Math.abs(a%4-b%4)===1}
 let round=0, selected=[], done=false, hints=[], attempts=0, hintUses=0;
@@ -56,8 +65,8 @@ hintButton.addEventListener('click',()=>{if(done)return;let b=boards[round],pair
  button.addEventListener('click',async()=>{
    if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
    try{
-     let text=(()=>'Teddy Dreams browser puzzle: '+boards.length+' solved in '+attempts+' swaps, '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Select the daily remix to try it today.':'Classic puzzles. Can you solve them in fewer swaps?'))();
-     const url=new URL(window.location.href);url.search='';url.hash="#mini-demo";text+='\n'+url.href;
+     let text=(()=>'Teddy Dreams browser puzzle: '+boards.length+' solved in '+attempts+' swap attempts, '+hintUses+' hints. '+(dailyDate?'Daily remix '+dailyDate+' UTC. Open this link to try the same remix.':'Classic puzzles. Can you solve them in fewer swap attempts?'))();
+     const url=new URL(window.location.href);url.search='';if(dailyDate)url.searchParams.set('demo-date',dailyDate);url.hash="#mini-demo";text+='\n'+url.href;
      if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
      try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
      catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
@@ -65,7 +74,7 @@ hintButton.addEventListener('click',()=>{if(done)return;let b=boards[round],pair
    finally{busy=false;}
  });
 }
-render('Choose a bear, then a neighboring bear to swap.');
+render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Choose a bear, then a neighboring bear to swap.');
 })();
 /* Enhance existing image links only when native modal dialogs are available. */
 (() => {
