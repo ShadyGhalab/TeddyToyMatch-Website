@@ -789,3 +789,13 @@ main[id],main section[id]{scroll-margin-top:0}
 
 /* Mobile action layout and readable product previews. */
 .hero-actions a:focus-visible{outline:3px solid #ffd467;outline-offset:4px}.hero-actions a{min-height:44px}.screenshot-rail figure{scroll-snap-align:start}@media(max-width:480px){.hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}.hero-actions>a{width:100%;justify-content:center;box-sizing:border-box}.web-demo-stage[data-game="match"]{padding:.65rem}.web-demo-stage[data-game="match"] .web-demo-board{width:100%;box-sizing:border-box}.web-demo-stage[data-game="match"] .web-demo-tile span{font-size:.68rem}.screenshot-rail{scroll-snap-type:x proximity;scroll-padding-inline:1rem}}
+
+
+/* Illustrated bedtime chapter cards, using uncropped app captures. */
+.worlds-section .world-grid{gap:clamp(.8rem,2vw,1.5rem)}
+.worlds-section .world-grid figure{position:relative;border:1px solid #ffd46766;border-radius:24px;padding:.7rem;box-sizing:border-box;background:radial-gradient(ellipse at 50% 20%,#70503766,transparent 65%),#21132d;box-shadow:0 10px 0 #150d1e,0 20px 50px #0005}
+.worlds-section .world-grid figure:nth-child(2){background:radial-gradient(ellipse at 50% 20%,#795b9c55,transparent 65%),#281b38}
+.worlds-section .world-grid figure:nth-child(3){background:radial-gradient(ellipse at 50% 20%,#376c7055,transparent 65%),#182332}
+.worlds-section .world-grid img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:16px;background:#100b19}
+.worlds-section .world-grid figcaption{font-family:Georgia,serif;font-size:clamp(1.2rem,2vw,1.65rem);font-weight:700;color:#fff4d8;background:transparent;padding:1.1rem .5rem .65rem;text-align:center;line-height:1.2}
+@media(max-width:700px){.worlds-section .world-grid{grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto;gap:1.4rem}.worlds-section .world-grid img{max-height:520px}}
