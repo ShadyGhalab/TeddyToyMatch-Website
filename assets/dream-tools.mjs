@@ -15,6 +15,6 @@ if(filter){
  if(search&&mode&&wins&&reset&&status&&cards.length){
   const entries=cards.map(card=>({card,text:card.textContent,wins:Number(card.dataset.unlockWins)}));
   const render=()=>{let n=0;wins.disabled=mode.value!=="earned";for(const e of entries){const show=wardrobeMatches(e,search.value,mode.value,wins.value);e.card.hidden=!show;if(show)n++}status.textContent=n+" of "+entries.length+" teddy styles shown."+(n?"":" Try a different search or reset filters.")};
-  search.addEventListener("input",render);mode.addEventListener("change",render);wins.addEventListener("input",render);reset.addEventListener("click",()=>{search.value="";mode.value="all";wins.value="0";render();search.focus()});render();filter.hidden=false;
+  search.addEventListener("input",render);mode.addEventListener("change",render);wins.addEventListener("input",render);reset.addEventListener("click",()=>{search.value="";mode.value="all";wins.value="0";render();search.focus()});const reveal=()=>{const id=window.location.hash.slice(1),entry=entries.find(e=>e.card.id===id);if(entry?.card.hidden){search.value="";mode.value="all";wins.value="0";render();entry.card.scrollIntoView({block:"start"});}};window.addEventListener("hashchange",reveal);render();filter.hidden=false;reveal();
  }
 }
