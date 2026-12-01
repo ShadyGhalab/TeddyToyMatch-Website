@@ -1,0 +1,96 @@
+{
+  "sourceRepository": "ShadyGhalab/Teddy-Bear-Puzzle-game",
+  "sourceCommit": "ca1c77872d660cae88e90e256d51b2ac9f001920",
+  "artwork": [
+    {
+      "websitePath": "assets/game/native/astronaut-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/AstronautTeddyStyle.imageset/astronautteddystyle.2x.png",
+      "gitBlobSha": "d1773d08391f5eb17a587561db5f36a881a589a6"
+    },
+    {
+      "websitePath": "assets/game/native/button-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/ButtonTeddyStyle.imageset/buttonteddystyle.2x.png",
+      "gitBlobSha": "86dde145c41013e522cb7218dcf2a378826c1ebe"
+    },
+    {
+      "websitePath": "assets/game/native/moon-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/MoonTeddyStyle.imageset/moonteddystyle.2x.png",
+      "gitBlobSha": "31240244b96f902f3e1c2d02bd46ba5433b17df7"
+    },
+    {
+      "websitePath": "assets/game/native/royal-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoyalBlanketTeddyStyle.imageset/royalblanketteddystyle.2x.png",
+      "gitBlobSha": "00199dec052035992cafb323aa38ea2eafce2074"
+    },
+    {
+      "websitePath": "assets/game/native/founder-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/CozyFounderTeddyStyle.imageset/cozyfounderteddystyle.2x.png",
+      "gitBlobSha": "6a0df781a4edfac2626ce55dd5582b9b029d4131"
+    },
+    {
+      "websitePath": "assets/game/native/honey-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/HoneyTeddyStyle.imageset/honeyteddystyle.2x.png",
+      "gitBlobSha": "e26a20bd1a83c9b826d2f00cf1ef01749bcfc56b"
+    },
+    {
+      "websitePath": "assets/game/native/crayon-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/CrayonTeddyStyle.imageset/crayonteddystyle.2x.png",
+      "gitBlobSha": "dd73e53e67adc8a700d9d94ce63bb7afc6784d33"
+    },
+    {
+      "websitePath": "assets/game/native/cloud-teddy.png",
+      "nativePath": "TeddyBear/Assets.xcassets/CloudTeddyStyle.imageset/cloudteddystyle.2x.png",
+      "gitBlobSha": "927fd983b7ee861ce1796ec6775247b4316004c0"
+    },
+    {
+      "websitePath": "assets/game/native/block-bear.png",
+      "nativePath": "TeddyBear/Assets.xcassets/BlockBear.imageset/block-bear@2x.png",
+      "gitBlobSha": "de70ac22e997d06e7fff0aef3d70f371052e11b4"
+    },
+    {
+      "websitePath": "assets/game/native/star-bear.png",
+      "nativePath": "TeddyBear/Assets.xcassets/StarBear.imageset/star-bear@2x.png",
+      "gitBlobSha": "3c743c60bdd7956252c417784095f6036954dc2b"
+    },
+    {
+      "websitePath": "assets/game/native/pillow-block.png",
+      "nativePath": "TeddyBear/Assets.xcassets/PillowBlock.imageset/pillow-block.png",
+      "gitBlobSha": "2c646cc6ec9621c02499ed65ea176d276868ff9f"
+    },
+    {
+      "websitePath": "assets/game/native/dream-fog.png",
+      "nativePath": "TeddyBear/Assets.xcassets/DreamFog.imageset/dream-fog.png",
+      "gitBlobSha": "1bf50e3c408f3e00b383a096731b892ff113a8ea"
+    },
+    {
+      "websitePath": "assets/game/native/blanket-knot.png",
+      "nativePath": "TeddyBear/Assets.xcassets/BlanketKnot.imageset/blanket-knot.png",
+      "gitBlobSha": "04935f3145b71fc694a7cb7a107d0441377f13a6"
+    },
+    {
+      "websitePath": "assets/game/native/toy-box.png",
+      "nativePath": "TeddyBear/Assets.xcassets/ToyBox.imageset/toy-box.png",
+      "gitBlobSha": "90eede933f6ce2eccfcd3049d32751a280542ff3"
+    },
+    {
+      "websitePath": "assets/game/native/memory-card.png",
+      "nativePath": "TeddyBear/Assets.xcassets/MemoryCard.imageset/memory-card.png",
+      "gitBlobSha": "433cc642dc2271fa55b6905fb7581d4781508780"
+    },
+    {
+      "websitePath": "assets/game/native/room-moon-mobile.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomMoonMobile.imageset/RoomMoonMobile@2x.png",
+      "gitBlobSha": "bed5cb22ba5dc1f1bf07288ae552a0205f210808"
+    },
+    {
+      "websitePath": "assets/game/native/room-books.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomBedtimeBooks.imageset/RoomBedtimeBooks@2x.png",
+      "gitBlobSha": "a0b5a4a25af5dceb20870a12bd02fba41aa3230e"
+    },
+    {
+      "websitePath": "assets/game/native/cozy-chest.png",
+      "nativePath": "TeddyBear/Assets.xcassets/CozyChest.imageset/cozychest.2x.png",
+      "gitBlobSha": "641b7ed90275b1a098aa59b0f909b8a083840bde"
+    }
+  ]
+}
