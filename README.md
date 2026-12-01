@@ -85,3 +85,7 @@ Six goal-focused browser lessons and a four-direction gravity explorer use exist
 ## Daily puzzle trails (rounds 52–61)
 
 The Strategy Workshop now includes a dated three-puzzle remix, classic mode, text-board view, per-lesson recaps and explicit challenge-link copying. See [rounds 52–61](docs/website-rounds-52-61.md). Run `node --test tests/daily-trail.test.mjs` locally. No new CI workflows.
+
+## Website discovery and navigation (rounds 62–71)
+
+Search the guide directory and FAQ, filter or jump to real screenshots, and use the compact guide navigation. See [rounds 62–71](docs/website-rounds-62-71.md). Run `node --test tests/discovery-navigation.test.mjs` locally. No new CI workflows.
