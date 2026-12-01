@@ -1,5 +1,5 @@
 {
-  "id": "rounds-72-81",
+  "id": "rounds-82-91",
   "date": "2026-12-01",
   "routes": [
     "/",
@@ -9,7 +9,8 @@
     "/dream-journal/",
     "/wardrobe/",
     "/accessibility/",
-    "/updates/"
+    "/updates/",
+    "/player-hub/"
   ],
   "note": "Website source release identifier, not an App Store version or deployment receipt."
 }
