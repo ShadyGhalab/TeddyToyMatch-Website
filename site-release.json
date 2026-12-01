@@ -1,0 +1,11 @@
+{
+  "id": "rounds-32-41",
+  "date": "2026-12-01",
+  "routes": [
+    "/",
+    "/dream-journal/",
+    "/wardrobe/",
+    "/strategy-workshop/"
+  ],
+  "note": "Website source release identifier, not an App Store version or deployment receipt."
+}
