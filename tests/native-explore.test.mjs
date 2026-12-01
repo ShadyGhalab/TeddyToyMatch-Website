@@ -50,7 +50,7 @@ test('native artwork bytes match repository source hashes',()=>{
  }
 });
 test('sitemap has unique valid routes and robots points to sitemap',()=>{
- const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,8);assert.equal(new Set(urls).size,8);
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,10);assert.equal(new Set(urls).size,10);
  for(const url of urls){const t=target(url,'index.html');assert.ok(t&&existsSync(resolve(root,t.path)));assert.ok(read(t.path).includes(url)||t.path==='privacy.html');}
  assert.match(read('robots.txt'),/Sitemap: https:\/\/teddytoymatch\.com\/sitemap\.xml/);
 });
@@ -60,4 +60,12 @@ test('screenshot staging validates portrait PNG headers, has six distinct output
  assert.throws(()=>pngDimensions(Buffer.alloc(10)));buf.writeUInt32BE(200,20);assert.throws(()=>pngDimensions(buf));
  assert.equal(shots.length,6);assert.equal(new Set(shots.map(s=>s[1])).size,6);
  assert.ok(isWithin(root,resolve(root,'assets')));assert.ok(!isWithin(root,resolve(root,'../other-review')));
+});
+
+
+test('English and German practice guides have reciprocal language links and current canonicals',()=>{
+ const en=read('voiceover-match3-practice/index.html'),de=read('de/voiceover-match3-practice/index.html');
+ for(const h of [en,de]){assert.match(h,/hreflang="en" href="https:\/\/teddytoymatch\.com\/voiceover-match3-practice\/"/);assert.match(h,/hreflang="de" href="https:\/\/teddytoymatch\.com\/de\/voiceover-match3-practice\/"/);}
+ assert.match(en,/<html lang="en"/);assert.match(de,/<html lang="de"/);
+ assert.match(read('accessibility/index.html'),/href="\/de\/voiceover-match3-practice\/"/);
 });
