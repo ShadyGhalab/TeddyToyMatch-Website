@@ -14,3 +14,5 @@
 The original web teaching boards are not native levels, engine or progress. Fixed goal markers, two independent toy-box stages, and gravity diagrams intentionally omit cascades, refills and native bonus impacts. Existing artwork is reused without modification.
 
 Local checks: `node --test tests/obstacle-academy.test.mjs tests/native-explore.test.mjs`; preview with `python3 -m http.server 8765`. Verify actual mobile/desktop browser behavior and VoiceOver. After existing Pages publishing, run `node scripts/verify-public-release.mjs`. No new CI, dependencies, storage, analytics or native changes. The script verifies public content but does not publish.
+
+Board layouts use different rotations and reflections so that the six exercises use varied solution positions. Committed UI module was exercised with a simulated DOM, not a real browser.
