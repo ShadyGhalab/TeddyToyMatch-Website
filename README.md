@@ -101,3 +101,7 @@ Four learning paths, sixteen linked activities, optional self-reported page-memo
 ## Player hub session and backups (rounds 92–101)
 
 Optional same-tab session saving, copyable activity-only backups, preview-and-merge import, focused paths and resume suggestions. See [rounds 92–101](docs/website-rounds-92-101.md). Run `node --test tests/player-hub-session.test.mjs` locally. No new CI workflows.
+
+## Encyclopedia (rounds 102–111)
+
+Search 77 reference entries in nine topics, jump directly to guide details, and print a filtered reference. See [rounds 102–111](docs/website-rounds-102-111.md). Regenerate with `node scripts/generate-encyclopedia.mjs`, then run `node scripts/generate-encyclopedia.mjs --check` and `node --test tests/encyclopedia.test.mjs` locally. No new CI workflows.

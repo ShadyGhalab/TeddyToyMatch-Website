@@ -27,7 +27,11 @@ const checks=[
  ['/assets/player-hub-model.mjs',['export const trails','decodeProgress','sessionKey']],
  ['/privacy.html',['website-player-hub','session storage']],
  ['/assets/player-hub.css',['hub-trail','@media print']],
- ['/404.html',['noindex, follow','This dream path ends here.']]
+ ['/404.html',['noindex, follow','This dream path ends here.']],
+ ['/encyclopedia/',['data-ency-controls','data-ency-section="worlds"','entry-style-teddy-10','entry-world-20']],
+ ['/assets/encyclopedia-model.mjs',['searchEntries','export const entries']],
+ ['/assets/encyclopedia.mjs',['revealHash','data-ency-quick']],
+ ['/assets/encyclopedia.css',['ency-card','@media print']]
 ];
 const results=[];
 for(let i=0;i<checks.length;i+=4){const batch=checks.slice(i,i+4);results.push(...await Promise.all(batch.map(([path,markers])=>inspectPublicRoute({base,path,markers,release,fetcher:fetch,makeURL:(p,b)=>new URL(p,b),timeout:()=>AbortSignal.timeout(12000)}))));}
