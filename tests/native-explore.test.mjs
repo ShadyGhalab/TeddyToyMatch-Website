@@ -50,7 +50,7 @@ test('native artwork bytes match repository source hashes',()=>{
  }
 });
 test('sitemap has unique valid routes and robots points to sitemap',()=>{
- const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,6);assert.equal(new Set(urls).size,6);
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,7);assert.equal(new Set(urls).size,7);
  for(const url of urls){const t=target(url,'index.html');assert.ok(t&&existsSync(resolve(root,t.path)));assert.ok(read(t.path).includes(url)||t.path==='privacy.html');}
  assert.match(read('robots.txt'),/Sitemap: https:\/\/teddytoymatch\.com\/sitemap\.xml/);
 });
