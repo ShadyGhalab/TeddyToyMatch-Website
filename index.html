@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://teddytoymatch.com/">
     <meta property="og:image" content="https://teddytoymatch.com/assets/game/teddy-puzzle-art.png">
     <meta name="theme-color" content="#1f193d">
-    <meta name="teddy-site-release" content="rounds-52-61">
+    <meta name="teddy-site-release" content="rounds-62-71">
     <link rel="canonical" href="https://teddytoymatch.com/">
     <meta name="apple-itunes-app" content="app-id=6774041961">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="assets/mini-demo.css">
     <link rel="stylesheet" href="assets/native-sync.css">
     <script defer src="assets/mini-demo.js"></script>
+    <script type="module" src="assets/home-discovery.mjs"></script>
     <meta property="og:site_name" content="Teddy Dreams">
     <meta property="og:image:alt" content="Teddy Dreams cozy puzzle artwork">
     <meta name="twitter:card" content="summary_large_image">
@@ -90,6 +91,7 @@
         </div>
       </section>
 
+      <nav class="home-section-links" aria-label="On this page"><a href="#explore-guides">All guides</a><a href="#mini-demo">Play a puzzle</a><a href="#screenshots">Screenshots</a><a href="#worlds">Dream worlds</a><a href="#accessibility">Accessibility</a><a href="#faq">FAQ</a></nav>
       <section id="play" class="section play-section">
         <div class="section-heading">
           <p class="eyebrow">Puzzle loop</p>
@@ -119,11 +121,11 @@
         </div>
       </section>
 
-      <section class="section discovery-section" aria-labelledby="discovery-title"><div class="section-heading compact"><p class="eyebrow">Explore Teddy Dreams</p><h2 id="discovery-title">Pick a little adventure.</h2><p>Find game guides, original art and a closer look at the iOS development build.</p></div><div class="discovery-grid">
-<a class="discovery-card" href="how-to-play/"><img src="/assets/game/native/pillow-pop.png" alt="" loading="lazy" decoding="async"><div><h3>How to play</h3><p>Six bear types, bonuses, obstacles and an interactive combo lab</p><span>Open the puzzle handbook <span aria-hidden="true">→</span></span></div></a>
-<a class="discovery-card" href="strategy-workshop/"><img src="/assets/game/native/star-wizard-teddy.png" alt="" loading="lazy" decoding="async"><div><h3>Strategy workshop</h3><p>Eight matching lessons, a daily puzzle trail and obstacle practice</p><span>Practice a goal-making move <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="obstacle-academy/"><img src="/assets/game/native/toy-box.png" alt="" loading="lazy" decoding="async"><div><h3>Obstacle Academy</h3><p>Six goal-focused boards and a gravity explorer</p><span>Learn to clear obstacles <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="wardrobe/"><img src="/assets/game/native/astronaut-teddy.png" alt="" loading="lazy" decoding="async"><div><h3>Meet the teddies</h3><p>Compare all eleven styles and plan your next unlock</p><span>Explore the wardrobe <span aria-hidden="true">→</span></span></div></a>
-<a class="discovery-card" href="dream-journal/"><img src="/assets/game/native/room-moon-mobile.png" alt="" loading="lazy" decoding="async"><div><h3>Dream Journal &amp; My Room</h3><p>Twenty worlds, a searchable atlas and room planner</p><span>Discover the adventure <span aria-hidden="true">→</span></span></div></a>
-<a class="discovery-card" href="accessibility/"><img src="/assets/game/native/star-bear.png" alt="" loading="lazy" decoding="async"><div><h3>Play with VoiceOver</h3><p>Board navigation and practice</p><span>Read the accessibility guide <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="updates/"><img src="/assets/game/native/room-lantern.png" alt="" loading="lazy" decoding="async"><div><h3>What’s new</h3><p>Published release highlights and compatibility</p><span>See the latest release notes <span aria-hidden="true">→</span></span></div></a></div></section>
+      <section class="section discovery-section" id="explore-guides" aria-labelledby="discovery-title"><div class="section-heading compact"><p class="eyebrow">Explore Teddy Dreams</p><h2 id="discovery-title">Pick a little adventure.</h2><p>Find puzzle practice, collecting guides and platform information. The detailed guides distinguish published features from the iOS development source.</p></div><div class="discovery-controls" data-guide-controls hidden><label>Find a guide<input type="search" data-guide-query placeholder="e.g. gravity, VoiceOver, teddy" autocomplete="off"></label><label>Guide category<select data-guide-category><option value="all">All guides</option><option value="play">Learn and practice</option><option value="collect">Explore and collect</option><option value="help">Accessibility and platforms</option></select></label><button type="button" data-guide-reset>Reset</button><p class="discovery-status" data-guide-status role="status" aria-live="polite"></p></div><div class="discovery-grid">
+<a class="discovery-card" href="how-to-play/" data-guide-card data-categories="play" data-keywords="matching bonus rocket pillow pop honey heart rules tutorial guide"><img src="/assets/game/native/pillow-pop.png" alt="" loading="lazy" decoding="async"><div><h3>How to play</h3><p>Six bear types, bonuses, obstacles and an interactive combo lab</p><span>Open the puzzle handbook <span aria-hidden="true">→</span></span></div></a>
+<a class="discovery-card" href="strategy-workshop/" data-guide-card data-categories="play" data-keywords="daily date challenge practice replay keyboard text board"><img src="/assets/game/native/star-wizard-teddy.png" alt="" loading="lazy" decoding="async"><div><h3>Strategy workshop</h3><p>Eight matching lessons, a daily puzzle trail and obstacle practice</p><span>Practice a goal-making move <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="obstacle-academy/" data-guide-card data-categories="play" data-keywords="gravity obstacles fog knot toy box memory card"><img src="/assets/game/native/toy-box.png" alt="" loading="lazy" decoding="async"><div><h3>Obstacle Academy</h3><p>Six goal-focused boards and a gravity explorer</p><span>Learn to clear obstacles <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="wardrobe/" data-guide-card data-categories="collect" data-keywords="characters styles unlock journey wins compare skills supporter"><img src="/assets/game/native/astronaut-teddy.png" alt="" loading="lazy" decoding="async"><div><h3>Meet the teddies</h3><p>Compare all eleven styles and plan your next unlock</p><span>Explore the wardrobe <span aria-hidden="true">→</span></span></div></a>
+<a class="discovery-card" href="dream-journal/" data-guide-card data-categories="collect" data-keywords="worlds atlas room decorations sparks chapter planner collection"><img src="/assets/game/native/room-moon-mobile.png" alt="" loading="lazy" decoding="async"><div><h3>Dream Journal &amp; My Room</h3><p>Twenty worlds, a searchable atlas and room planner</p><span>Discover the adventure <span aria-hidden="true">→</span></span></div></a>
+<a class="discovery-card" href="accessibility/" data-guide-card data-categories="help" data-keywords="voiceover blind low vision keyboard screen reader accessibility"><img src="/assets/game/native/star-bear.png" alt="" loading="lazy" decoding="async"><div><h3>Play with VoiceOver</h3><p>Board navigation and practice</p><span>Read the accessibility guide <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="updates/" data-guide-card data-categories="help" data-keywords="release version compatibility ios iphone changelog"><img src="/assets/game/native/room-lantern.png" alt="" loading="lazy" decoding="async"><div><h3>What’s new</h3><p>Published release highlights and compatibility</p><span>See the latest release notes <span aria-hidden="true">→</span></span></div></a><a class="discovery-card" href="beta/" data-guide-card data-categories="help" data-keywords="android google play closed testing tester installation"><img src="/assets/game/app-icon.png" alt="" loading="lazy" decoding="async"><div><h3>Android beta</h3><p>Learn how to join the closed test and check installation eligibility</p><span>See Android testing details <span aria-hidden="true">→</span></span></div></a></div></section>
       <section class="section web-demo" id="mini-demo" aria-labelledby="mini-demo-title">
         <div class="web-demo-copy"><p class="web-demo-kicker">Try a mini game</p><h2 id="mini-demo-title">A little match magic</h2><p>Swap two neighboring bears to make three or more of the same kind in a row or column. Solve three little puzzles.</p><p class="web-demo-note">A simplified browser puzzle using original Teddy Dreams bear artwork. Not a native level. No account or purchases. Optional browser-local records are separate from native progress.</p></div>
         <div class="web-demo-stage" data-game="match">
@@ -143,67 +145,47 @@
           <h2 id="screenshots-title">Find your favorite way to dream.</h2>
           <p>Explore ten real, previously captured iPhone screenshots, from matching bears to special puzzles. Select an image to open its full available size. These captures predate some recent iOS changes; the development preview describes the newer source.</p>
         </div>
-        <p class="native-gallery-help">Swipe or scroll horizontally to explore all ten screenshots. Select an image to open its larger preview.</p><div class="screenshot-rail" role="region" aria-label="Teddy Dreams app screenshots" tabindex="0">
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/01-gameplay.jpg" aria-label="Open screenshot: Match teddy bears">
+        <p class="native-gallery-help">Swipe or scroll horizontally, or use the gallery controls. Select an image to open its larger preview; the full-size viewer always includes all ten screenshots in their original order.</p><div class="discovery-controls gallery-controls" data-gallery-controls hidden><label>Screenshot category<select data-gallery-category><option value="all">All ten screenshots</option><option value="play">Puzzle gameplay</option><option value="journey">Journey and collection</option><option value="daily">Daily and special rules</option></select></label><label>Jump to a screenshot<select data-gallery-jump></select></label><button type="button" data-gallery-go>Go to screenshot</button><button type="button" data-gallery-reset>Show all</button><p class="discovery-status" data-gallery-status role="status" aria-live="polite"></p></div><div class="screenshot-rail" role="region" aria-label="Teddy Dreams app screenshots" tabindex="0">
+          <figure id="shot-01" data-gallery-card data-categories="play"><a class="screenshot-link" href="assets/screenshots/app-store-web/01-gameplay.jpg" aria-label="Open screenshot: Match teddy bears">
               <img src="assets/screenshots/app-store-web/01-gameplay.jpg" alt="Match teddy bears in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">01</span><strong>Match teddy bears</strong><span>Core matching gameplay: read the goal, plan a swap and collect the bears you need.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/02-bonus-combos.jpg" aria-label="Open screenshot: Create bonus combos">
+            <figcaption><span class="shot-index" aria-hidden="true">01</span><strong>Match teddy bears</strong><span>Core matching gameplay: read the goal, plan a swap and collect the bears you need.</span><span class="shot-related-links"><a href="how-to-play/#first-match">First-match guide</a><a href="#shot-01" aria-label="Permanent link to screenshot 01">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-02" data-gallery-card data-categories="play"><a class="screenshot-link" href="assets/screenshots/app-store-web/02-bonus-combos.jpg" aria-label="Open screenshot: Create bonus combos">
               <img src="assets/screenshots/app-store-web/02-bonus-combos.jpg" alt="Create bonus combos in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">02</span><strong>Create bonus combos</strong><span>Combine rockets, pillow pops and honey hearts for bigger clears.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" aria-label="Open screenshot: Change the direction">
+            <figcaption><span class="shot-index" aria-hidden="true">02</span><strong>Create bonus combos</strong><span>Combine rockets, pillow pops and honey hearts for bigger clears.</span><span class="shot-related-links"><a href="how-to-play/#combo-lab">Bonus Dream Lab</a><a href="#shot-02" aria-label="Permanent link to screenshot 02">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-03" data-gallery-card data-categories="play daily"><a class="screenshot-link" href="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" aria-label="Open screenshot: Change the direction">
               <img src="assets/screenshots/app-store-web/03-gravity-obstacles.jpg" alt="Change the direction in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">03</span><strong>Change the direction</strong><span>Solve puzzles with playful gravity and obstacles.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/04-dream-map.jpg" aria-label="Open screenshot: Explore the dream map">
+            <figcaption><span class="shot-index" aria-hidden="true">03</span><strong>Change the direction</strong><span>Solve puzzles with playful gravity and obstacles.</span><span class="shot-related-links"><a href="obstacle-academy/#gravity-explorer">Gravity explorer</a><a href="#shot-03" aria-label="Permanent link to screenshot 03">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-04" data-gallery-card data-categories="journey"><a class="screenshot-link" href="assets/screenshots/app-store-web/04-dream-map.jpg" aria-label="Open screenshot: Explore the dream map">
               <img src="assets/screenshots/app-store-web/04-dream-map.jpg" alt="Explore the dream map in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">04</span><strong>Explore the dream map</strong><span>Follow Teddy as you complete levels and unlock new chapters.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/05-teddy-styles.jpg" aria-label="Open screenshot: Collect teddy styles">
+            <figcaption><span class="shot-index" aria-hidden="true">04</span><strong>Explore the dream map</strong><span>Follow Teddy as you complete levels and unlock new chapters.</span><span class="shot-related-links"><a href="dream-journal/#world-atlas">World atlas</a><a href="#shot-04" aria-label="Permanent link to screenshot 04">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-05" data-gallery-card data-categories="journey"><a class="screenshot-link" href="assets/screenshots/app-store-web/05-teddy-styles.jpg" aria-label="Open screenshot: Collect teddy styles">
               <img src="assets/screenshots/app-store-web/05-teddy-styles.jpg" alt="Collect teddy styles in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">05</span><strong>Collect teddy styles</strong><span>Discover unlockable styles and useful perks.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/06-daily-challenge.jpg" aria-label="Open screenshot: Try a daily challenge">
+            <figcaption><span class="shot-index" aria-hidden="true">05</span><strong>Collect teddy styles</strong><span>Discover unlockable styles and useful perks.</span><span class="shot-related-links"><a href="wardrobe/#teddy-compare">Compare teddy styles</a><a href="#shot-05" aria-label="Permanent link to screenshot 05">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-06" data-gallery-card data-categories="daily"><a class="screenshot-link" href="assets/screenshots/app-store-web/06-daily-challenge.jpg" aria-label="Open screenshot: Try a daily challenge">
               <img src="assets/screenshots/app-store-web/06-daily-challenge.jpg" alt="Try a daily challenge in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">06</span><strong>Try a daily challenge</strong><span>Return for a fresh puzzle and build a win streak.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/07-level-complete.jpg" aria-label="Open screenshot: Celebrate a level win">
+            <figcaption><span class="shot-index" aria-hidden="true">06</span><strong>Try a daily challenge</strong><span>Return for a fresh puzzle and build a win streak.</span><span class="shot-related-links"><a href="strategy-workshop/#practice">Try a web daily trail</a><a href="#shot-06" aria-label="Permanent link to screenshot 06">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-07" data-gallery-card data-categories="play journey"><a class="screenshot-link" href="assets/screenshots/app-store-web/07-level-complete.jpg" aria-label="Open screenshot: Celebrate a level win">
               <img src="assets/screenshots/app-store-web/07-level-complete.jpg" alt="Celebrate a level win in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">07</span><strong>Celebrate a level win</strong><span>See your completed goals and rewards.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/08-obstacles.jpg" aria-label="Open screenshot: Clear sleepy obstacles">
+            <figcaption><span class="shot-index" aria-hidden="true">07</span><strong>Celebrate a level win</strong><span>See your completed goals and rewards.</span><span class="shot-related-links"><a href="dream-journal/">Dream journal</a><a href="#shot-07" aria-label="Permanent link to screenshot 07">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-08" data-gallery-card data-categories="play"><a class="screenshot-link" href="assets/screenshots/app-store-web/08-obstacles.jpg" aria-label="Open screenshot: Clear sleepy obstacles">
               <img src="assets/screenshots/app-store-web/08-obstacles.jpg" alt="Clear sleepy obstacles in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">08</span><strong>Clear sleepy obstacles</strong><span>Work around pillow blocks, toy boxes and blanket knots.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/09-timer-streaks.jpg" aria-label="Open screenshot: Chase a streak">
+            <figcaption><span class="shot-index" aria-hidden="true">08</span><strong>Clear sleepy obstacles</strong><span>Work around pillow blocks, toy boxes and blanket knots.</span><span class="shot-related-links"><a href="obstacle-academy/#academy-practice">Practice obstacles</a><a href="#shot-08" aria-label="Permanent link to screenshot 08">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-09" data-gallery-card data-categories="daily"><a class="screenshot-link" href="assets/screenshots/app-store-web/09-timer-streaks.jpg" aria-label="Open screenshot: Chase a streak">
               <img src="assets/screenshots/app-store-web/09-timer-streaks.jpg" alt="Chase a streak in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">09</span><strong>Chase a streak</strong><span>Try levels with changing goals and a limited move budget.</span></figcaption>
-          </figure>
-          <figure>
-            <a class="screenshot-link" href="assets/screenshots/app-store-web/10-special-modes.jpg" aria-label="Open screenshot: Rescue falling stars">
+            <figcaption><span class="shot-index" aria-hidden="true">09</span><strong>Chase a streak</strong><span>Try levels with changing goals and a limited move budget.</span><span class="shot-related-links"><a href="how-to-play/#special-rules">Special rules</a><a href="#shot-09" aria-label="Permanent link to screenshot 09">Link to this screenshot</a></span></figcaption></figure>
+          <figure id="shot-10" data-gallery-card data-categories="play daily"><a class="screenshot-link" href="assets/screenshots/app-store-web/10-special-modes.jpg" aria-label="Open screenshot: Rescue falling stars">
               <img src="assets/screenshots/app-store-web/10-special-modes.jpg" alt="Rescue falling stars in Teddy Dreams." loading="lazy" decoding="async">
             </a>
-            <figcaption><span class="shot-index" aria-hidden="true">10</span><strong>Rescue falling stars</strong><span>Discover special puzzles with different rules.</span></figcaption>
-          </figure>
+            <figcaption><span class="shot-index" aria-hidden="true">10</span><strong>Rescue falling stars</strong><span>Discover special puzzles with different rules.</span><span class="shot-related-links"><a href="how-to-play/#special-rules">Special rules</a><a href="#shot-10" aria-label="Permanent link to screenshot 10">Link to this screenshot</a></span></figcaption></figure>
         </div>
       </section>
 
@@ -267,7 +249,7 @@
         <a class="discovery-inline" href="accessibility/">Read the step-by-step accessibility guide <span aria-hidden="true">→</span></a><p class="accessibility-note">Features can change between versions. For current device compatibility and accessibility details, check the <a href="https://apps.apple.com/us/app/teddy-dreams-match-3-puzzle/id6774041961">App Store listing</a> or <a href="mailto:Support@teddytoymatch.com">contact support</a>.</p>
       </section>
 
-      <section class="section native-faq" id="faq" aria-labelledby="faq-title"><div class="section-heading compact"><p class="eyebrow">Good to know</p><h2 id="faq-title">A few questions before you play.</h2><p>Learn how Teddy Dreams works and where to find more help.</p></div><div class="native-faq-grid"><details><summary>What is Teddy Dreams?</summary><p>Teddy Dreams is a cozy match puzzle in which you swap colorful bears, create bonuses and explore bedtime worlds.</p></details><details><summary>How do I make a match?</summary><p>Swap two neighboring bears to make at least three of the same kind in a row or column. Bigger matches can create a Blanket Rocket, Pillow Pop or Honey Heart.</p></details><details><summary>Can I try the game before downloading?</summary><p>Yes. The website has a small browser puzzle that demonstrates matching. It is separate from the native app and does not carry progress into it.</p></details><details><summary>Does the game support VoiceOver?</summary><p>The iOS App Store metadata describes VoiceOver board reading, swap actions and spoken turn feedback. The accessibility guide explains additional features in the current development source, which may vary by installed version.</p></details><details><summary>Where can I play Teddy Dreams?</summary><p>The App Store currently lists Teddy Dreams as designed for iPhone, requiring iOS 18.6 or later. Check its listing for other compatible devices. Android testing information is on the beta page; actual access depends on Google Play eligibility and the current test release.</p></details><details><summary>Are the pictured teddy styles and room decorations available in my version?</summary><p>The illustrated guides reflect the iOS development source as of December 1, 2026. Features, unlock requirements and appearance may differ from the installed store version. Check the listing and your app.</p></details></div><div class="native-help-links"><a href="how-to-play/">Puzzle handbook</a><a href="how-to-play/#combo-lab">Try the Dream Lab</a><a href="accessibility/">VoiceOver guide</a><a href="beta/">Android beta details</a></div></section>
+      <section class="section native-faq" id="faq" aria-labelledby="faq-title"><div class="section-heading compact"><p class="eyebrow">Good to know</p><h2 id="faq-title">A few questions before you play.</h2><p>Learn how Teddy Dreams works and where to find more help.</p></div><div class="discovery-controls" data-faq-controls hidden><label>Find an answer<input type="search" data-faq-query placeholder="e.g. iPhone, Android, daily" autocomplete="off"></label><button type="button" data-faq-reset>Reset</button><p class="discovery-status" data-faq-status role="status" aria-live="polite"></p></div><div class="native-faq-grid"><details><summary>What is Teddy Dreams?</summary><p>Teddy Dreams is a cozy match puzzle in which you swap colorful bears, create bonuses and explore bedtime worlds.</p></details><details><summary>How do I make a match?</summary><p>Swap two neighboring bears to make at least three of the same kind in a row or column. Bigger matches can create a Blanket Rocket, Pillow Pop or Honey Heart.</p></details><details><summary>Can I try the game before downloading?</summary><p>Yes. The website has a small browser puzzle that demonstrates matching. It is separate from the native app and does not carry progress into it.</p></details><details><summary>Does the game support VoiceOver?</summary><p>The iOS App Store metadata describes VoiceOver board reading, swap actions and spoken turn feedback. The accessibility guide explains additional features in the current development source, which may vary by installed version.</p></details><details><summary>Where can I play Teddy Dreams?</summary><p>The App Store currently lists Teddy Dreams as designed for iPhone, requiring iOS 18.6 or later. Check its listing for other compatible devices. Android testing information is on the beta page; actual access depends on Google Play eligibility and the current test release.</p></details><details><summary>Are the pictured teddy styles and room decorations available in my version?</summary><p>The illustrated guides reflect the iOS development source as of December 1, 2026. Features, unlock requirements and appearance may differ from the installed store version. Check the listing and your app.</p></details><details><summary>Is the website daily trail the same as the native Daily Dream?</summary><p>No. The website trail remixes existing teaching boards for a selected UTC date. It does not submit scores, award app rewards or affect native progress. <a href="strategy-workshop/#practice">Try the web trail.</a></p></details><details><summary>Does the room planner unlock decorations in the game?</summary><p>No. The planner uses hypothetical sparks and chapter inputs to illustrate possible new purchases. The native app determines actual ownership, prices and availability. <a href="dream-journal/#room-planner">Open the room planner.</a></p></details></div><div class="native-help-links"><a href="how-to-play/">Puzzle handbook</a><a href="how-to-play/#combo-lab">Try the Dream Lab</a><a href="accessibility/">VoiceOver guide</a><a href="beta/">Android beta details</a></div></section>
       <section class="download-paths" aria-labelledby="download-paths-title">
   <div class="download-paths-inner">
     <p class="download-path-kicker">Your next step</p>
@@ -302,7 +284,7 @@
       <span>teddytoymatch.com</span>
       <a href="how-to-play/">How to play</a><a href="strategy-workshop/">Strategy workshop</a><a href="obstacle-academy/">Obstacle Academy</a><a href="wardrobe/">Wardrobe</a><a href="dream-journal/">Dream Journal</a><a href="accessibility/">Accessibility</a><a href="#faq">FAQ</a><a href="updates/">What’s new</a><a href="beta/">Android Beta Testing</a>
       <a href="privacy.html">Privacy Policy</a>
-      <span>© 2026 Teddy Dreams. All rights reserved.</span>
+      <a href="#top">Back to top</a><span>© 2026 Teddy Dreams. All rights reserved.</span>
     </footer>
 <dialog class="shot-viewer" id="shot-viewer" aria-labelledby="shot-viewer-title">
   <div class="shot-viewer-header"><h2 id="shot-viewer-title">Screenshot preview</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div>

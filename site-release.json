@@ -1,5 +1,5 @@
 {
-  "id": "rounds-52-61",
+  "id": "rounds-62-71",
   "date": "2026-12-01",
   "routes": [
     "/",
@@ -7,7 +7,9 @@
     "/obstacle-academy/",
     "/how-to-play/",
     "/dream-journal/",
-    "/wardrobe/"
+    "/wardrobe/",
+    "/accessibility/",
+    "/updates/"
   ],
   "note": "Website source release identifier, not an App Store version or deployment receipt."
 }
