@@ -1,19 +1,41 @@
-import {trails,trailFor,trailProgress,toggleStep,allProgress} from './player-hub-model.mjs';
+import {trails,trailFor,trailProgress,toggleStep,allProgress,emptyState,encodeProgress,decodeProgress,mergeProgress,completedCount,nextActivity,readSession,writeSession,removeSession} from './player-hub-model.mjs';
 const overview=document.querySelector('[data-hub-overview]');
 if(overview){
- const total=overview.querySelector('[data-hub-total]'),summary=overview.querySelector('[data-hub-summary]'),clear=overview.querySelector('[data-hub-clear]'),print=overview.querySelector('[data-hub-print]');
- const state=Object.create(null),views=[];
+ const get=k=>overview.querySelector('[data-hub-'+k+']');
+ const total=get('total'),summary=get('summary'),clear=get('clear'),print=get('print'),save=get('save'),saveStatus=get('save-status'),focus=get('focus'),focusStatus=get('focus-status'),resume=get('resume'),resumeText=get('resume-text'),backup=get('backup'),exportCode=get('export'),copy=get('copy'),copyStatus=get('copy-status'),importCode=get('import'),preview=get('preview'),apply=get('apply'),importStatus=get('import-status');
+ const controls=[total,summary,clear,print,save,saveStatus,focus,focusStatus,resume,resumeText,backup,exportCode,copy,copyStatus,importCode,preview,apply,importStatus];
+ if(controls.every(Boolean)){
+ let storage;try{storage=window.sessionStorage;}catch{}
+ const loaded=readSession(storage);let state=loaded.state,saving=loaded.kind==='saved',selected='all',candidate=null,copyGeneration=0;
+ const views=[];
  for(const root of document.querySelectorAll('[data-trail]')){
   const trail=trailFor(root.dataset.trail);
   const progress=root.querySelector('[data-hub-progress]'),meter=progress?.querySelector('progress'),count=root.querySelector('[data-hub-count]'),next=root.querySelector('[data-hub-next]'),message=root.querySelector('[data-hub-message]'),action=root.querySelector('[data-hub-action]'),reset=root.querySelector('[data-hub-reset]'),boxes=[...root.querySelectorAll('[data-hub-step]')];
   if(!trail||!progress||!meter||!count||!next||!message||!action||!reset||boxes.length!==trail.steps.length)continue;
-  state[trail.id]=[];
-  const view={trail,root,progress,meter,count,next,message,action,reset,boxes};views.push(view);
-  for(const box of boxes){box.closest('label').hidden=false;box.addEventListener('change',()=>{state[trail.id]=toggleStep(trail.id,state[trail.id],box.dataset.hubStep,box.checked);render(view);renderTotal();});}
-  reset.addEventListener('click',()=>{state[trail.id]=[];render(view);renderTotal();});
-  progress.hidden=false;next.hidden=false;
+  views.push({trail,root,progress,meter,count,next,message,action,reset,boxes});
  }
- function render(v){const p=trailProgress(v.trail.id,state[v.trail.id]);v.meter.value=p.done;v.count.textContent=p.done+' of '+p.total+' checked';for(const box of v.boxes)box.checked=state[v.trail.id].includes(box.dataset.hubStep);v.action.hidden=p.complete;if(p.next){v.message.textContent='Next activity: '+p.next.title;v.action.href=p.next.href;}else v.message.textContent='Path complete! Choose another adventure whenever you like.';v.reset.disabled=p.done===0;}
- function renderTotal(){const p=allProgress(state),done=p.reduce((n,r)=>n+r.done,0),completed=p.filter(r=>r.complete).length;total.textContent=done+' of 16 activities checked';summary.textContent=completed+' of 4 paths complete. Self-reported on this page only.';clear.disabled=done===0;}
- if(total&&summary&&clear&&print&&views.length===trails.length){clear.addEventListener('click',()=>{for(const v of views){state[v.trail.id]=[];render(v);}renderTotal();});print.addEventListener('click',()=>window.print());views.forEach(render);renderTotal();overview.hidden=false;}
+ if(views.length===trails.length){
+ function setSaveStatus(text){saveStatus.textContent=text;save.textContent=saving?'Turn off saving and clear saved copy':'Enable saving in this tab';save.setAttribute('aria-pressed',String(saving));}
+ function saveCurrent(){if(!saving)return;if(writeSession(storage,state)){setSaveStatus('Saved in this tab’s browser session.');}else{saving=false;setSaveStatus('Could not update the saved copy. Current checkmarks remain on this page; an older saved copy may remain. Try clearing site data in your browser if needed.');}}
+ function invalidatePreview(){candidate=null;apply.disabled=true;importStatus.textContent='';}
+ function invalidateExport(){copyGeneration++;exportCode.value='';exportCode.hidden=true;copy.hidden=true;copyStatus.textContent='';}
+ function render(v){const p=trailProgress(v.trail.id,state[v.trail.id]);v.meter.value=p.done;v.count.textContent=p.done+' of '+p.total+' checked';for(const box of v.boxes){const checked=state[v.trail.id].includes(box.dataset.hubStep);box.checked=checked;const li=box.closest('li');if(li){li.dataset.checked=String(checked);const stamp=li.querySelector('[data-hub-step-status]');if(stamp)stamp.textContent=checked?'Checked':'Not checked';}}v.action.hidden=p.complete;if(p.next){v.message.textContent='Next activity: '+p.next.title;v.action.href=p.next.href;}else v.message.textContent='Path complete! Choose another adventure whenever you like.';v.reset.disabled=p.done===0;}
+ function renderTotal(){const p=allProgress(state),done=completedCount(state),completed=p.filter(r=>r.complete).length;total.textContent=done+' of 16 activities checked';summary.textContent=completed+' of 4 paths complete. Self-reported website checklist.';clear.disabled=done===0;const next=nextActivity(state,selected);resume.hidden=!next;if(next){resume.href=next.step.href;resumeText.textContent='Next: '+next.step.title+' — '+next.trailTitle+'.';}else resumeText.textContent=selected==='all'?'All four paths are checked.':'This path is checked. Show all paths to find another activity.';}
+ function renderFocus(){for(const v of views)v.root.hidden=selected!=='all'&&v.trail.id!==selected;focus.value=selected;focusStatus.textContent=selected==='all'?'Showing all four paths.':'Showing '+trailFor(selected).title+'. Total progress still includes all paths.';renderTotal();}
+ function changed(){invalidatePreview();invalidateExport();views.forEach(render);renderTotal();saveCurrent();}
+ for(const v of views){for(const box of v.boxes){box.closest('label').hidden=false;box.addEventListener('change',()=>{state[v.trail.id]=toggleStep(v.trail.id,state[v.trail.id],box.dataset.hubStep,box.checked);changed();});}v.reset.addEventListener('click',()=>{state[v.trail.id]=[];changed();if(v.reset.disabled)v.boxes[0].focus();});v.progress.hidden=false;v.next.hidden=false;}
+ clear.addEventListener('click',()=>{state=emptyState();changed();focus.focus();});
+ print.addEventListener('click',()=>window.print());
+ save.addEventListener('click',()=>{if(saving){if(removeSession(storage)){saving=false;setSaveStatus('Saving is off and the saved session copy was cleared. Current checkmarks remain on this page.');}else setSaveStatus('Could not clear the saved copy. Saving is still enabled. Try your browser’s site-data controls.');}else{if(writeSession(storage,state)){saving=true;setSaveStatus('Saving enabled for this browser tab.');}else setSaveStatus('Saving is unavailable. Checkmarks remain on this page only.');}});
+ focus.addEventListener('change',()=>{selected=trailFor(focus.value)?focus.value:'all';renderFocus();});
+ window.addEventListener('hashchange',()=>{const id=window.location.hash.slice(1);if(trailFor(id)&&selected!=='all'&&selected!==id){selected=id;renderFocus();document.getElementById(id)?.scrollIntoView();}});
+ backup.addEventListener('click',()=>{copyGeneration++;exportCode.value=encodeProgress(state);exportCode.hidden=false;copy.hidden=false;copyStatus.textContent='Backup contains only checked activity IDs. Keep the text somewhere you choose.';exportCode.focus();exportCode.select();});
+ copy.addEventListener('click',async()=>{if(exportCode.hidden)return;const value=exportCode.value,token=++copyGeneration;try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value);if(token===copyGeneration)copyStatus.textContent='Backup copied.';}catch{if(token===copyGeneration){exportCode.focus();exportCode.select();copyStatus.textContent='Copy the selected backup text manually.';}}});
+ importCode.addEventListener('input',invalidatePreview);
+ preview.addEventListener('click',()=>{candidate=decodeProgress(importCode.value.trim());if(!candidate){apply.disabled=true;importStatus.textContent='Invalid backup. Paste a complete version-1 player-hub backup.';return;}const added=completedCount(mergeProgress(state,candidate))-completedCount(state);apply.disabled=added===0;importStatus.textContent=added===0?'This backup adds no new checked activities.':added+' new checked '+(added===1?'activity':'activities')+' can be merged. Existing checkmarks will be kept.';});
+ apply.addEventListener('click',()=>{if(!candidate)return;const merged=mergeProgress(state,candidate),added=completedCount(merged)-completedCount(state);if(!added)return;state=merged;importCode.value='';changed();importStatus.textContent='Merged '+added+' new checked '+(added===1?'activity.':'activities.');});
+ apply.disabled=true;invalidateExport();invalidatePreview();views.forEach(render);renderFocus();setSaveStatus(loaded.kind==='saved'?'Restored the saved checklist from this tab.':loaded.kind==='invalid'?'Saved checklist could not be read. Enable saving to replace it, or clear this site’s data in your browser.':loaded.kind==='unavailable'?'Browser session storage is unavailable. The checklist still works on this page.':'Saving is off. Checkmarks stay on this open page unless you enable saving.');overview.hidden=false;
+ window.addEventListener('pageshow',event=>{if(!event.persisted)return;const current=readSession(storage);if(current.kind==='saved'){state=current.state;saving=true;views.forEach(render);renderTotal();invalidatePreview();invalidateExport();setSaveStatus('Restored the saved checklist from this tab.');}else if(saving){saving=false;setSaveStatus('No saved session copy is available. Current checkmarks remain on this page.');}});
+ }
+ }
 }

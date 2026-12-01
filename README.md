@@ -97,3 +97,7 @@ Native-art hero, first-visit pathways, screenshot grid layout and shareable scre
 ## Player hub (rounds 82–91)
 
 Four learning paths, sixteen linked activities, optional self-reported page-memory checklists and a branded recovery page. See [rounds 82–91](docs/website-rounds-82-91.md). Run `node --test tests/player-hub.test.mjs` locally. No new CI workflows.
+
+## Player hub session and backups (rounds 92–101)
+
+Optional same-tab session saving, copyable activity-only backups, preview-and-merge import, focused paths and resume suggestions. See [rounds 92–101](docs/website-rounds-92-101.md). Run `node --test tests/player-hub-session.test.mjs` locally. No new CI workflows.
