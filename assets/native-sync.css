@@ -76,3 +76,23 @@
 .native-sync .discovery-card div>span,.native-sync .discovery-inline{font-size:.92rem;color:#ffdd85;font-weight:800}
 .native-sync .discovery-inline{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:.7rem;text-underline-offset:.2em}
 @media(max-width:650px){.native-sync .discovery-grid{grid-template-columns:1fr}.native-sync .discovery-card{min-height:136px;grid-template-columns:minmax(65px,.26fr) minmax(0,1fr)}.native-sync .discovery-card img{height:95px}}
+
+/* Round 8: the header is already sticky, so avoid a second header-sized hero gap. */
+.native-sync .hero{padding-top:clamp(2rem,4vw,4.2rem)}
+.native-sync .hero .hero-actions a{min-height:48px}
+.native-sync .hero-platforms{overflow-wrap:anywhere}
+.native-sync .hero::after{bottom:1.2rem}
+.native-sync .native-gallery-help{font-size:.92rem;color:#f0dff2;margin:-.6rem 0 1rem}
+.native-sync .screenshot-rail{scroll-snap-type:x proximity;scrollbar-color:#ffc247 #211939}
+.native-sync .screenshot-rail figure{scroll-snap-align:start}
+.native-sync .native-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.9rem}
+.native-sync .native-faq-grid details{min-width:0;border:1px solid #bda6f56e;border-radius:20px;padding:0 1rem;background:#30244e;box-shadow:0 4px 0 #17132d}
+.native-sync .native-faq-grid summary{display:list-item;cursor:pointer;min-height:48px;padding:.9rem .15rem;font-weight:850;color:#fff0c7;line-height:1.45}
+.native-sync .native-faq-grid summary::marker{color:#ffc247}
+.native-sync .native-faq-grid details[open] summary{color:#ffdc80}
+.native-sync .native-faq-grid details p{color:#f0dff2;font-size:.95rem;line-height:1.65;padding:.1rem .15rem .8rem;margin:0}
+.native-sync .native-help-links{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;margin-top:1rem}
+.native-sync .native-help-links a{display:inline-flex;align-items:center;min-height:44px;color:#ffdd85;font-weight:800;text-underline-offset:.2em}
+@media(max-width:900px){.native-sync .hero{padding-top:2rem;padding-bottom:3rem}.native-sync .hero .hero-copy h1{line-height:1.05}.native-sync .hero-traits{margin-top:.7rem}}
+@media(max-width:650px){.native-sync .native-faq-grid{grid-template-columns:minmax(0,1fr)}.native-sync .hero .hero-copy h1{font-size:clamp(2.6rem,11.5vw,4.5rem)}.native-sync .hero{padding-top:1.6rem;padding-bottom:2.5rem}.native-sync .section{padding-block:2.7rem}.native-sync .native-world-grid img{object-fit:contain;background:#211939}.native-sync .native-step-grid article,.native-sync .discovery-card{overflow-wrap:anywhere}}
+@media(max-width:360px){.native-sync .hero-traits span{font-size:.73rem;padding:.35rem .5rem}.native-sync .site-header .nav-store{font-size:.78rem;padding:.5rem .65rem}}

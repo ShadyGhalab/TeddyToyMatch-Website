@@ -63,3 +63,8 @@ Preview at http://localhost:8765. The existing hosting configuration is unchange
 ## Native iOS homepage sync (2026-12-01)
 
 The homepage now uses the native app’s stitched-fabric visual language and eight byte-identical native artwork files. See [the source snapshot, artwork checksums and screenshot refresh instructions](docs/native-ios-sync.md). The ten existing screenshots remain explicitly identified as older captures; development features are labeled separately from live App Store availability. No new Actions workflow.
+
+
+## Expanded native game guides
+
+Four standalone guides now cover gameplay, the wardrobe, Dream Journal and VoiceOver. See [rounds 2–11](docs/website-rounds-02-11.md) and [native artwork provenance](docs/native-explore-artwork.json). Run the new local-only `node --test tests/native-explore.test.mjs` alongside the existing beta tests. Stage current source screenshots with `node scripts/stage-native-screenshots.mjs --ios PATH --out NEW_REVIEW_DIRECTORY` on macOS, then review and update the gallery manually. No CI workflows are introduced.
