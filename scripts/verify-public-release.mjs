@@ -22,9 +22,10 @@ const checks=[
  ['/updates/',['id="guide-primary-links"']],
  ['/assets/mini-demo.js',['shareGeneration','data-shot-']],
  ['/assets/native-sync.css',['hero-gameplay-card','data-layout=grid']],
- ['/player-hub/',['data-hub-overview','data-trail="first-matches"','data-trail="accessible-play"']],
+ ['/player-hub/',['data-hub-overview','data-trail="first-matches"','data-trail="accessible-play"','data-hub-save','data-hub-import','data-hub-focus','data-hub-resume']],
  ['/assets/player-hub.mjs',['toggleStep','renderTotal']],
- ['/assets/player-hub-model.mjs',['export const trails']],
+ ['/assets/player-hub-model.mjs',['export const trails','decodeProgress','sessionKey']],
+ ['/privacy.html',['website-player-hub','session storage']],
  ['/assets/player-hub.css',['hub-trail','@media print']],
  ['/404.html',['noindex, follow','This dream path ends here.']]
 ];

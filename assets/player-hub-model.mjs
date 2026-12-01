@@ -133,3 +133,23 @@ export function trailFor(id){return trails.find(t=>t.id===id)||null;}
 export function trailProgress(id,completed){const t=trailFor(id);if(!t)return null;const set=new Set(Array.isArray(completed)?completed:[]),done=t.steps.filter(s=>set.has(s.id));return {done:done.length,total:t.steps.length,next:t.steps.find(s=>!set.has(s.id))||null,complete:done.length===t.steps.length};}
 export function toggleStep(id,completed,stepId,checked){const t=trailFor(id);if(!t)return [];const allowed=new Set(t.steps.map(s=>s.id)),set=new Set((Array.isArray(completed)?completed:[]).filter(s=>allowed.has(s)));if(allowed.has(stepId)){if(checked)set.add(stepId);else set.delete(stepId);}return t.steps.map(s=>s.id).filter(s=>set.has(s));}
 export function allProgress(state){return trails.map(t=>({id:t.id,...trailProgress(t.id,state?.[t.id])}));}
+
+// Optional, session-scoped backup data: activity IDs only.
+export const sessionKey='teddy.player-hub.session.v1';
+export function emptyState(){return Object.fromEntries(trails.map(t=>[t.id,[]]));}
+export function normalizeState(state){return Object.fromEntries(trails.map(t=>[t.id,t.steps.map(s=>s.id).filter(id=>Array.isArray(state?.[t.id])&&state[t.id].includes(id))]));}
+export function encodeProgress(state){return JSON.stringify({version:1,checked:normalizeState(state)});}
+export function decodeProgress(value){
+ if(typeof value!=='string'||value.length>4096)return null;
+ try{const p=JSON.parse(value);if(!p||Array.isArray(p)||typeof p!=='object'||Object.keys(p).length!==2||p.version!==1||!p.checked||Array.isArray(p.checked)||typeof p.checked!=='object')return null;
+ const keys=Object.keys(p.checked);if(keys.length!==trails.length||!keys.every(id=>trailFor(id)))return null;
+ for(const t of trails){const values=p.checked[t.id],allowed=new Set(t.steps.map(s=>s.id));if(!Array.isArray(values)||values.length>t.steps.length||values.some(id=>!allowed.has(id))||new Set(values).size!==values.length)return null;}
+ return normalizeState(p.checked);
+ }catch{return null;}
+}
+export function mergeProgress(current,incoming){const a=normalizeState(current),b=normalizeState(incoming);return Object.fromEntries(trails.map(t=>[t.id,t.steps.map(s=>s.id).filter(id=>a[t.id].includes(id)||b[t.id].includes(id))]));}
+export function completedCount(state){return allProgress(state).reduce((sum,p)=>sum+p.done,0);}
+export function nextActivity(state,selected='all'){const list=selected==='all'?trails:trails.filter(t=>t.id===selected);for(const t of list){const p=trailProgress(t.id,state?.[t.id]);if(p.next)return {trailId:t.id,trailTitle:t.title,step:p.next};}return null;}
+export function readSession(storage){try{const raw=storage.getItem(sessionKey);if(raw===null)return {kind:'off',state:emptyState()};const state=decodeProgress(raw);return state?{kind:'saved',state}:{kind:'invalid',state:emptyState()};}catch{return {kind:'unavailable',state:emptyState()};}}
+export function writeSession(storage,state){try{storage.setItem(sessionKey,encodeProgress(state));return true;}catch{return false;}}
+export function removeSession(storage){try{storage.removeItem(sessionKey);return true;}catch{return false;}}
