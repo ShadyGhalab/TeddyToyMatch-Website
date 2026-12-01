@@ -105,3 +105,9 @@
 .native-sync .stage-glow{background:radial-gradient(ellipse at 50% 40%,#ffc24722,transparent 58%),linear-gradient(0deg,#1f193df5,transparent 55%,#1f193d30)}
 .native-sync .native-release-note a{color:#ffdc80;text-underline-offset:.2em}
 @media(max-width:650px){.native-sync .release-ribbon{margin:.4rem 0 .7rem}.native-sync .release-ribbon a{font-size:.8rem}}
+
+/* Keep page links usable at narrow widths and long text. */
+.native-sync .native-help-links a,.native-sync .discovery-inline{overflow-wrap:anywhere;max-width:100%}
+.native-sync .hero .art-stage-scene{max-height:560px}
+.native-sync .hero .native-art-stage{max-width:620px}
+@media(max-width:650px){.native-sync .hero .art-stage-scene{max-height:none}.native-sync .hero .hero-platforms{font-size:.88rem}}
