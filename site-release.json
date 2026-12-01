@@ -1,11 +1,11 @@
 {
-  "id": "rounds-42-51",
+  "id": "rounds-52-61",
   "date": "2026-12-01",
   "routes": [
     "/",
+    "/strategy-workshop/",
     "/obstacle-academy/",
     "/how-to-play/",
-    "/strategy-workshop/",
     "/dream-journal/",
     "/wardrobe/"
   ],
