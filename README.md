@@ -68,3 +68,8 @@ The homepage now uses the native app’s stitched-fabric visual language and eig
 ## Expanded native game guides
 
 Four standalone guides now cover gameplay, the wardrobe, Dream Journal and VoiceOver. See [rounds 2–11](docs/website-rounds-02-11.md) and [native artwork provenance](docs/native-explore-artwork.json). Run the new local-only `node --test tests/native-explore.test.mjs` alongside the existing beta tests. Stage current source screenshots with `node scripts/stage-native-screenshots.mjs --ios PATH --out NEW_REVIEW_DIRECTORY` on macOS, then review and update the gallery manually. No CI workflows are introduced.
+
+
+## Release and interactive guides (rounds 12–21)
+
+The site reflects the public App Store 2.1.0 listing with distinct source-preview notes. See [rounds 12–21](docs/website-rounds-12-21.md), the complete chapter and room collection, and the Dream Lab/wardrobe filters. Use `node --test tests/*.test.mjs` for local checks. No new Actions workflows.

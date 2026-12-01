@@ -1,0 +1,56 @@
+{
+  "sourceRepository": "ShadyGhalab/Teddy-Bear-Puzzle-game",
+  "sourceCommit": "ca1c77872d660cae88e90e256d51b2ac9f001920",
+  "artwork": [
+    {
+      "websitePath": "assets/game/native/room-window-stars.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomWindowStars.imageset/RoomWindowStars@2x.png",
+      "gitBlobSha": "730cd7eb6cab2bce1d1a4238fcf5c63ec5669b4b"
+    },
+    {
+      "websitePath": "assets/game/native/room-flowers.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomDreamFlowers.imageset/RoomDreamFlowers@2x.png",
+      "gitBlobSha": "70c0171b37b550fccf0bdf34ae23fe06f0ae72de"
+    },
+    {
+      "websitePath": "assets/game/native/room-music-box.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomMusicBox.imageset/RoomMusicBox@2x.png",
+      "gitBlobSha": "1b4b52a0ef67ec792c70c58fdf2a172fef870613"
+    },
+    {
+      "websitePath": "assets/game/native/room-royal-quilt.png",
+      "nativePath": "TeddyBear/Assets.xcassets/RoomRoyalQuilt.imageset/RoomRoyalQuilt@2x.png",
+      "gitBlobSha": "eaff41897d8b32a3c608220305503281e64e11e0"
+    },
+    {
+      "websitePath": "assets/game/native/world-bedroom.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundCozyBedroomStart.imageset/teddy-level-bg-cozy-bedroom-start.jpg",
+      "gitBlobSha": "e384a6c94893bfcb8066c34f63c9e7706cc4ed29"
+    },
+    {
+      "websitePath": "assets/game/native/world-blanket-fort.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundBlanketFortTunnel.imageset/teddy-level-bg-blanket-fort-tunnel.jpg",
+      "gitBlobSha": "8cf1440322167bb795356f846e4f1edbde7767f0"
+    },
+    {
+      "websitePath": "assets/game/native/world-star-shelf.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundStarShelf.imageset/teddy-level-bg-star-shelf.jpg",
+      "gitBlobSha": "4ef37de521b32a60cbc03ffd3cb39b8d9b9c6f2e"
+    },
+    {
+      "websitePath": "assets/game/native/world-train.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundToyTrainCrossing.imageset/teddy-level-bg-toy-train-crossing.jpg",
+      "gitBlobSha": "2a439b41939b561b54a4e585358b8a6e97965084"
+    },
+    {
+      "websitePath": "assets/game/native/world-astronaut.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundAstronautTeddyNursery.imageset/teddy-level-bg-astronaut-teddy-nursery.jpg",
+      "gitBlobSha": "434fd7f285379842ed60c60651510bf8d4b75094"
+    },
+    {
+      "websitePath": "assets/game/native/world-sunrise.jpg",
+      "nativePath": "TeddyBear/Assets.xcassets/TeddyLevelBackgroundSunriseReturnBedroom.imageset/teddy-level-bg-sunrise-return-bedroom.jpg",
+      "gitBlobSha": "c753785b80cbe88a143b3a8519a06ed1271990b9"
+    }
+  ]
+}
