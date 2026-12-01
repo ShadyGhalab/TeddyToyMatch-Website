@@ -96,3 +96,12 @@
 @media(max-width:900px){.native-sync .hero{padding-top:2rem;padding-bottom:3rem}.native-sync .hero .hero-copy h1{line-height:1.05}.native-sync .hero-traits{margin-top:.7rem}}
 @media(max-width:650px){.native-sync .native-faq-grid{grid-template-columns:minmax(0,1fr)}.native-sync .hero .hero-copy h1{font-size:clamp(2.6rem,11.5vw,4.5rem)}.native-sync .hero{padding-top:1.6rem;padding-bottom:2.5rem}.native-sync .section{padding-block:2.7rem}.native-sync .native-world-grid img{object-fit:contain;background:#211939}.native-sync .native-step-grid article,.native-sync .discovery-card{overflow-wrap:anywhere}}
 @media(max-width:360px){.native-sync .hero-traits span{font-size:.73rem;padding:.35rem .5rem}.native-sync .site-header .nav-store{font-size:.78rem;padding:.5rem .65rem}}
+
+/* Release-first hero and a smaller native bedroom illustration. */
+.native-sync .release-ribbon{margin:.65rem 0 1rem}
+.native-sync .release-ribbon a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;border:1px solid #ffc24788;border-radius:999px;background:#30244e;color:#ffe0a0;font-size:.86rem;font-weight:850;text-decoration:none}
+.native-sync .release-ribbon a:hover{text-decoration:underline}
+.native-sync .stage-map{object-position:center;background:#2c2148}
+.native-sync .stage-glow{background:radial-gradient(ellipse at 50% 40%,#ffc24722,transparent 58%),linear-gradient(0deg,#1f193df5,transparent 55%,#1f193d30)}
+.native-sync .native-release-note a{color:#ffdc80;text-underline-offset:.2em}
+@media(max-width:650px){.native-sync .release-ribbon{margin:.4rem 0 .7rem}.native-sync .release-ribbon a{font-size:.8rem}}
