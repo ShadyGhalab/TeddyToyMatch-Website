@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { pngDimensions, shots, isWithin } from '../scripts/stage-native-screenshots.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['index.html','how-to-play/index.html','wardrobe/index.html','dream-journal/index.html','accessibility/index.html','updates/index.html','strategy-workshop/index.html','obstacle-academy/index.html'];
+const files=['index.html','how-to-play/index.html','wardrobe/index.html','dream-journal/index.html','accessibility/index.html','updates/index.html','strategy-workshop/index.html','obstacle-academy/index.html','player-hub/index.html'];
 const read=p=>readFileSync(resolve(root,p),'utf8');
 const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 function target(raw,current){
@@ -50,7 +50,7 @@ test('native artwork bytes match repository source hashes',()=>{
  }
 });
 test('sitemap has unique valid routes and robots points to sitemap',()=>{
- const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,12);assert.equal(new Set(urls).size,12);
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,13);assert.equal(new Set(urls).size,13);
  for(const url of urls){const t=target(url,'index.html');assert.ok(t&&existsSync(resolve(root,t.path)));assert.ok(read(t.path).includes(url)||t.path==='privacy.html');}
  assert.match(read('robots.txt'),/Sitemap: https:\/\/teddytoymatch\.com\/sitemap\.xml/);
 });

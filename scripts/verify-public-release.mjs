@@ -21,7 +21,12 @@ const checks=[
  ['/accessibility/',['id="guide-primary-links"']],
  ['/updates/',['id="guide-primary-links"']],
  ['/assets/mini-demo.js',['shareGeneration','data-shot-']],
- ['/assets/native-sync.css',['hero-gameplay-card','data-layout=grid']]
+ ['/assets/native-sync.css',['hero-gameplay-card','data-layout=grid']],
+ ['/player-hub/',['data-hub-overview','data-trail="first-matches"','data-trail="accessible-play"']],
+ ['/assets/player-hub.mjs',['toggleStep','renderTotal']],
+ ['/assets/player-hub-model.mjs',['export const trails']],
+ ['/assets/player-hub.css',['hub-trail','@media print']],
+ ['/404.html',['noindex, follow','This dream path ends here.']]
 ];
 const results=[];
 for(let i=0;i<checks.length;i+=4){const batch=checks.slice(i,i+4);results.push(...await Promise.all(batch.map(([path,markers])=>inspectPublicRoute({base,path,markers,release,fetcher:fetch,makeURL:(p,b)=>new URL(p,b),timeout:()=>AbortSignal.timeout(12000)}))));}

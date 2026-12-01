@@ -93,3 +93,7 @@ Search the guide directory and FAQ, filter or jump to real screenshots, and use 
 ## Visual polish and publishing checks (rounds 72–81)
 
 Native-art hero, first-visit pathways, screenshot grid layout and shareable screenshot links. See [rounds 72–81](docs/website-rounds-72-81.md). Local checks: `node --test tests/visual-release.test.mjs` and `node scripts/verify-public-release.mjs` after existing static hosting publishes. No new CI workflows.
+
+## Player hub (rounds 82–91)
+
+Four learning paths, sixteen linked activities, optional self-reported page-memory checklists and a branded recovery page. See [rounds 82–91](docs/website-rounds-82-91.md). Run `node --test tests/player-hub.test.mjs` locally. No new CI workflows.
