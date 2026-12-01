@@ -1,11 +1,13 @@
 {
-  "id": "rounds-32-41",
+  "id": "rounds-42-51",
   "date": "2026-12-01",
   "routes": [
     "/",
+    "/obstacle-academy/",
+    "/how-to-play/",
+    "/strategy-workshop/",
     "/dream-journal/",
-    "/wardrobe/",
-    "/strategy-workshop/"
+    "/wardrobe/"
   ],
   "note": "Website source release identifier, not an App Store version or deployment receipt."
 }

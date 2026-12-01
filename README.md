@@ -77,3 +77,7 @@ The site reflects the public App Store 2.1.0 listing with distinct source-previe
 ## Collection discovery and release verification (rounds 32–41)
 
 Search the dream atlas, plan hypothetical room decorations and compare teddy skills. See [rounds 32–41](docs/website-rounds-32-41.md). Run `node --test tests/collection-tools.test.mjs` locally and `node scripts/verify-public-release.mjs` after existing static hosting publishes. No new CI workflows.
+
+## Obstacle Academy (rounds 42–51)
+
+Six goal-focused browser lessons and a four-direction gravity explorer use existing native artwork. See [rounds 42–51](docs/website-rounds-42-51.md). Run `node --test tests/obstacle-academy.test.mjs` and verify published content using `node scripts/verify-public-release.mjs`. No new CI workflows.
