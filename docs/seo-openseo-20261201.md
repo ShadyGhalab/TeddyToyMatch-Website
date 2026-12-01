@@ -1,0 +1,5 @@
+# OpenSEO consolidated improvements — December 1, 2026
+
+19 pages, 9 findings (4 warnings, 5 informational). Match 3 puzzle game: 22,200 estimated US searches/month, KD 30, broad intent. VoiceOver-specific metrics not returned. FreeJoy Games and Match3Online appeared in sampled results. Provider recorded 43 backlinks and 42 referring domains, including three backlinks from AppleVis.
+
+The site domain was not found in the returned US mobile first-page sample for the representative query. These are point-in-time samples; no traffic or ranking gain is guaranteed. Preserve locale relationships, canonical aliases, beta and native-versus-browser disclosures. Expand existing useful guides instead of publishing keyword variants. Do not pad translations or legal documents merely to satisfy length warnings. Seek legitimate editorial coverage rather than purchased links. Search Console is not connected; no AI-answer tracker was configured or AI mention rate collected. Re-crawl after publishing. No new workflows, dependencies or tracking.
