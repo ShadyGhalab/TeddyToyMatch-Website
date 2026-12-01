@@ -11,13 +11,14 @@ if(guide){
 }
 const gallery=document.querySelector('[data-gallery-controls]');
 if(gallery){
- const category=gallery.querySelector('[data-gallery-category]'),jump=gallery.querySelector('[data-gallery-jump]'),go=gallery.querySelector('[data-gallery-go]'),reset=gallery.querySelector('[data-gallery-reset]'),status=gallery.querySelector('[data-gallery-status]');
+ const category=gallery.querySelector('[data-gallery-category]'),jump=gallery.querySelector('[data-gallery-jump]'),go=gallery.querySelector('[data-gallery-go]'),reset=gallery.querySelector('[data-gallery-reset]'),status=gallery.querySelector('[data-gallery-status]'),layout=gallery.querySelector('[data-gallery-layout]'),rail=document.querySelector('[data-gallery-rail]');
  const cards=[...document.querySelectorAll('[data-gallery-card]')];
  if(category&&jump&&go&&reset&&status&&cards.length){
   function render(){const previous=jump.value,shown=[];for(const card of cards){const show=matches({text:'',categories:card.dataset.categories},'',category.value);card.hidden=!show;if(show)shown.push(card);}jump.replaceChildren(...shown.map(card=>{const option=document.createElement('option');option.value=card.id;option.textContent=card.id.slice(5)+'. '+(card.querySelector('figcaption strong')?.textContent||'Screenshot');return option;}));jump.value=shown.some(card=>card.id===previous)?previous:(shown[0]?.id||'');go.disabled=!shown.length;setText(status,shown.length+' of '+cards.length+' screenshots shown. The full-size viewer still includes all ten.');}
   function reveal(card,focus){if(!card)return;if(card.hidden){category.value='all';render();}jump.value=card.id;card.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'});if(focus)card.querySelector('.screenshot-link')?.focus({preventScroll:true});}
   function onHash(){const id=window.location.hash.slice(1),card=cards.find(c=>c.id===id);if(card){reveal(card,false);}}
   category.addEventListener('change',render);reset.addEventListener('click',()=>{category.value='all';render();category.focus();});go.addEventListener('click',()=>reveal(cards.find(c=>c.id===jump.value),true));window.addEventListener('hashchange',onHash);
+  if(layout&&rail){const setLayout=()=>{rail.dataset.layout=layout.value==='grid'?'grid':'rail';rail.scrollLeft=0;};layout.addEventListener('change',setLayout);setLayout();}
   render();gallery.hidden=false;onHash();
  }
 }

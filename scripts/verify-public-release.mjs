@@ -1,5 +1,30 @@
-// Local-only read-only deployment checks. No CI, no credentials.
-import assert from 'node:assert/strict';
-const base='https://teddytoymatch.com',release='rounds-62-71';
-const checks=[['/site-release.json','"id": "'+release+'"'],['/','name="teddy-site-release" content="'+release+'"'],['/obstacle-academy/','data-academy'],['/obstacle-academy/','data-gravity-lab'],['/assets/obstacle-academy.mjs','obstacleAttempt'],['/assets/obstacle-model.mjs','export const examples'],['/dream-journal/','data-room-planner'],['/wardrobe/','data-teddy-compare'],['/strategy-workshop/','data-start-daily'],['/strategy-workshop/','data-board-rows'],['/assets/daily-trail-model.mjs','export function makeDailyTrail'],['/assets/strategy-workshop.mjs','switchTrail'],['/','data-guide-controls'],['/','data-gallery-controls'],['/','data-faq-controls'],['/assets/home-discovery.mjs','data-gallery-controls'],['/assets/guide-navigation.mjs','guide-primary-links'],['/how-to-play/','id="guide-primary-links"']];
-let failures=0;for(const [path,needle] of checks){try{const url=new URL(path,base);url.searchParams.set('site-check',release);const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(12000)});assert.ok(response.ok,'HTTP '+response.status);assert.equal(new URL(response.url).origin,base,'unexpected origin');if(path.endsWith('.mjs'))assert.match(response.headers.get('content-type')||'',/javascript|ecmascript/i,'module MIME type');assert.ok((await response.text()).includes(needle),'release content missing');console.log('PASS',path);}catch(error){failures++;console.error('FAIL',path,error.message);}}if(failures)process.exitCode=1;
+// Local-only read-only publishing verification. No CI or credentials.
+import {readFileSync} from 'node:fs';
+import {inspectPublicRoute} from './public-release-model.mjs';
+const base='https://teddytoymatch.com';
+const expected=JSON.parse(readFileSync(new URL('../site-release.json',import.meta.url),'utf8'));
+const release=expected.id;
+const checks=[
+ ['/site-release.json',['"id": "'+release+'"']],
+ ['/', ['name="teddy-site-release" content="'+release+'"','data-guide-controls','data-gallery-controls','data-gallery-layout','data-faq-controls','hero-gameplay-card','data-shot-copy']],
+ ['/obstacle-academy/',['data-academy','data-gravity-lab']],
+ ['/assets/obstacle-academy.mjs',['obstacleAttempt']],
+ ['/assets/obstacle-model.mjs',['export const examples']],
+ ['/dream-journal/',['data-room-planner']],
+ ['/wardrobe/',['data-teddy-compare']],
+ ['/strategy-workshop/',['data-start-daily','data-board-rows']],
+ ['/assets/daily-trail-model.mjs',['export function makeDailyTrail']],
+ ['/assets/strategy-workshop.mjs',['switchTrail']],
+ ['/assets/home-discovery.mjs',['data-gallery-controls','data-gallery-layout']],
+ ['/assets/guide-navigation.mjs',['guide-primary-links']],
+ ['/how-to-play/',['id="guide-primary-links"']],
+ ['/accessibility/',['id="guide-primary-links"']],
+ ['/updates/',['id="guide-primary-links"']],
+ ['/assets/mini-demo.js',['shareGeneration','data-shot-']],
+ ['/assets/native-sync.css',['hero-gameplay-card','data-layout=grid']]
+];
+const results=[];
+for(let i=0;i<checks.length;i+=4){const batch=checks.slice(i,i+4);results.push(...await Promise.all(batch.map(([path,markers])=>inspectPublicRoute({base,path,markers,release,fetcher:fetch,makeURL:(p,b)=>new URL(p,b),timeout:()=>AbortSignal.timeout(12000)}))));}
+for(const r of results)console.log(r.ok?'PASS':'FAIL',r.path,'—',r.detail);
+console.log(results.filter(r=>r.ok).length+'/'+results.length+' public resources verified for '+release);
+if(results.some(r=>!r.ok))process.exitCode=1;

@@ -211,13 +211,13 @@ render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Choose a bear, then a
   const dialog=document.getElementById("shot-viewer"),links=[...document.querySelectorAll(".screenshot-rail .screenshot-link")],defaultDescription="App screenshot";
   if(!dialog||typeof dialog.showModal!=='function'||!links.length)return;
   const get=n=>dialog.querySelector('[data-shot-'+n+']');
-  const image=get('image'),caption=get('caption'),count=get('count'),previous=get('prev'),next=get('next'),close=get('close'),original=get('original');
+  const image=get('image'),caption=get('caption'),count=get('count'),previous=get('prev'),next=get('next'),close=get('close'),original=get('original'),context=get('context'),copy=get('copy'),share=get('share'),feedback=get('feedback');
   if(![image,caption,count,previous,next,close,original].every(Boolean))return;
   const frames=[],byHref=new Map();
   for(const link of links){
     if(!byHref.has(link.href)){byHref.set(link.href,frames.length);frames.push(link);}
   }
-  let index=-1,opener=null,description='';
+  let index=-1,opener=null,description='',shareGeneration=0;
   const stage=image.parentElement;
   if(!stage)return;
   const toolbar=document.createElement('div'), label=document.createElement('label'), picker=document.createElement('select'), zoom=document.createElement('button'), help=document.createElement('p');
@@ -269,15 +269,20 @@ render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Choose a bear, then a
   image.removeAttribute('src');
   image.removeAttribute('width');
   image.removeAttribute('height');
+  function clearShare(){shareGeneration++;if(share){share.hidden=true;share.value='';}if(feedback)feedback.textContent='';}
+  if(copy&&share&&feedback){copy.addEventListener('click',async()=>{if(!dialog.open||index<0)return;const frame=frames[index],id=frame.closest('figure')?.id;if(!/^shot-\d\d$/.test(id||''))return;const value='https://teddytoymatch.com/#'+id,token=++shareGeneration;share.hidden=true;share.value=value;feedback.textContent='';try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value);if(dialog.open&&token===shareGeneration)feedback.textContent='Screenshot link copied.';}catch{if(dialog.open&&token===shareGeneration){share.hidden=false;share.focus();share.select();feedback.textContent='Copy this screenshot link manually.';}}});}
   function show(i){
     const target=Math.max(0,Math.min(frames.length-1,i));
     if(index===target)return;
     index=target;
+    clearShare();
     setEnlarged(false);picker.value=String(index);zoom.setAttribute('aria-disabled','true');
     const link=frames[index],thumb=link.querySelector('img');
     description=thumb?.alt||link.getAttribute('aria-label')||defaultDescription;
     image.alt=description;
     caption.textContent=description;
+    if(context){const details=link.closest('figure')?.querySelector('figcaption > span:not(.shot-index):not(.shot-related-links)');context.textContent=details?.textContent||'';}
+    if(copy)copy.hidden=!/^shot-\d\d$/.test(link.closest('figure')?.id||'');
     count.textContent=(index+1)+' / '+frames.length;
     previous.setAttribute('aria-disabled',String(index===0));
     next.setAttribute('aria-disabled',String(index===frames.length-1));
@@ -309,7 +314,7 @@ render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Choose a bear, then a
   close.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('keydown',event=>{
     if(!dialog.open||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
-    if(event.target===picker||picker.contains(event.target)||(enlarged&&stage.contains(event.target)))return;
+    if(event.target===picker||picker.contains(event.target)||event.target===share||(enlarged&&stage.contains(event.target)))return;
     const destinations={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:frames.length-1};
     if(!Object.hasOwn(destinations,event.key))return;
     event.preventDefault();
@@ -318,7 +323,7 @@ render((dailyDate?'Daily remix '+dailyDate+' (UTC). ':'')+'Choose a bear, then a
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     setEnlarged(false);image.removeAttribute('src');
-    index=-1;refreshZoom();
+    index=-1;clearShare();refreshZoom();
     const target=opener;opener=null;
     if(target?.isConnected)target.focus();
   });

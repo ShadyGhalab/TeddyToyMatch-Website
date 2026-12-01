@@ -89,3 +89,7 @@ The Strategy Workshop now includes a dated three-puzzle remix, classic mode, tex
 ## Website discovery and navigation (rounds 62–71)
 
 Search the guide directory and FAQ, filter or jump to real screenshots, and use the compact guide navigation. See [rounds 62–71](docs/website-rounds-62-71.md). Run `node --test tests/discovery-navigation.test.mjs` locally. No new CI workflows.
+
+## Visual polish and publishing checks (rounds 72–81)
+
+Native-art hero, first-visit pathways, screenshot grid layout and shareable screenshot links. See [rounds 72–81](docs/website-rounds-72-81.md). Local checks: `node --test tests/visual-release.test.mjs` and `node scripts/verify-public-release.mjs` after existing static hosting publishes. No new CI workflows.
