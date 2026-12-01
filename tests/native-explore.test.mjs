@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { pngDimensions, shots, isWithin } from '../scripts/stage-native-screenshots.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const files=['index.html','how-to-play/index.html','wardrobe/index.html','dream-journal/index.html','accessibility/index.html','updates/index.html'];
+const files=['index.html','how-to-play/index.html','wardrobe/index.html','dream-journal/index.html','accessibility/index.html','updates/index.html','strategy-workshop/index.html'];
 const read=p=>readFileSync(resolve(root,p),'utf8');
 const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 function target(raw,current){
@@ -37,7 +37,7 @@ test('native content counts, version caveat and preserved homepage functionality
  assert.equal((guide.match(/class="explore-card combo-card"/g)||[]).length,6);
  assert.equal((wardrobe.match(/class="wardrobe-item"/g)||[]).length,11);
  assert.match(wardrobe,/Support Pack · optional purchase/);
- for(const file of files.slice(1))assert.match(read(file),/iOS source preview/i);
+ for(const file of files.slice(1).filter(file=>file!=='strategy-workshop/index.html'))assert.match(read(file),/iOS source preview/i);
  assert.match(guide,/There is no time limit/);
 });
 test('native artwork bytes match repository source hashes',()=>{
@@ -50,7 +50,7 @@ test('native artwork bytes match repository source hashes',()=>{
  }
 });
 test('sitemap has unique valid routes and robots points to sitemap',()=>{
- const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,10);assert.equal(new Set(urls).size,10);
+ const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,11);assert.equal(new Set(urls).size,11);
  for(const url of urls){const t=target(url,'index.html');assert.ok(t&&existsSync(resolve(root,t.path)));assert.ok(read(t.path).includes(url)||t.path==='privacy.html');}
  assert.match(read('robots.txt'),/Sitemap: https:\/\/teddytoymatch\.com\/sitemap\.xml/);
 });
