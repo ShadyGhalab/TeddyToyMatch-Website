@@ -81,3 +81,7 @@ Search the dream atlas, plan hypothetical room decorations and compare teddy ski
 ## Obstacle Academy (rounds 42–51)
 
 Six goal-focused browser lessons and a four-direction gravity explorer use existing native artwork. See [rounds 42–51](docs/website-rounds-42-51.md). Run `node --test tests/obstacle-academy.test.mjs` and verify published content using `node scripts/verify-public-release.mjs`. No new CI workflows.
+
+## Daily puzzle trails (rounds 52–61)
+
+The Strategy Workshop now includes a dated three-puzzle remix, classic mode, text-board view, per-lesson recaps and explicit challenge-link copying. See [rounds 52–61](docs/website-rounds-52-61.md). Run `node --test tests/daily-trail.test.mjs` locally. No new CI workflows.
