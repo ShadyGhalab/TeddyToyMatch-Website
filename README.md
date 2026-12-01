@@ -73,3 +73,7 @@ Four standalone guides now cover gameplay, the wardrobe, Dream Journal and Voice
 ## Release and interactive guides (rounds 12–21)
 
 The site reflects the public App Store 2.1.0 listing with distinct source-preview notes. See [rounds 12–21](docs/website-rounds-12-21.md), the complete chapter and room collection, and the Dream Lab/wardrobe filters. Use `node --test tests/*.test.mjs` for local checks. No new Actions workflows.
+
+## Collection discovery and release verification (rounds 32–41)
+
+Search the dream atlas, plan hypothetical room decorations and compare teddy skills. See [rounds 32–41](docs/website-rounds-32-41.md). Run `node --test tests/collection-tools.test.mjs` locally and `node scripts/verify-public-release.mjs` after existing static hosting publishes. No new CI workflows.
