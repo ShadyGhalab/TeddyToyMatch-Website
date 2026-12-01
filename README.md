@@ -58,3 +58,8 @@ python3 -m http.server 8765
 ```
 
 Preview at http://localhost:8765. The existing hosting configuration is unchanged; GitHub-managed Pages publishing, if configured separately, is not controlled by this removed validation workflow.
+
+
+## Native iOS homepage sync (2026-12-01)
+
+The homepage now uses the native app’s stitched-fabric visual language and eight byte-identical native artwork files. See [the source snapshot, artwork checksums and screenshot refresh instructions](docs/native-ios-sync.md). The ten existing screenshots remain explicitly identified as older captures; development features are labeled separately from live App Store availability. No new Actions workflow.
