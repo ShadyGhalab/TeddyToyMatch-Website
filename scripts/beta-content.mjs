@@ -40,7 +40,7 @@ export const config = {
   "domain": "https://teddytoymatch.com",
   "name": "Teddy Dreams",
   "pkg": "com.tendonlife.teddybear",
-  "icon": "/assets/game/app-icon.png",
+  "icon": "/assets/game/app-icon-192.png",
   "art": "/assets/game/teddy-puzzle-art.png",
   "privacy": "/privacy.html",
   "email": "Feedback@teddytoymatch.com",
