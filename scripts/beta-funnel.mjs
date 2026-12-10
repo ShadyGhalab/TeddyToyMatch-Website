@@ -181,9 +181,11 @@ export function renderPage(config,catalog,keys,invitationLabels,funnelLabels,art
   const external=' target="_blank" rel="noopener noreferrer"';
   const route=l=>'/beta/'+(l?l+'/':'');
   const pageUrl=config.domain+route(auto?'':locale),encoded=encodeURIComponent(pageUrl);
+  // Keep the explicit English route functional while consolidating its search identity.
+  const canonicalUrl=config.domain+route(locale==='en'?'':locale);
   const title=e(config.name)+' — '+t.beta,description=t.gameDescription;
   const links=config.locales.map(l=>'<li><a data-locale hreflang="'+e(l)+'" lang="'+e(l)+'" href="'+route(l)+'"'+(l===locale?' aria-current="page"':'')+'>'+e(catalog[l][0])+'</a></li>').join('');
-  const alternate=config.locales.map(l=>'<link rel="alternate" hreflang="'+e(l)+'" href="'+config.domain+route(l)+'">').join('\n');
+  const alternate=config.locales.map(l=>'<link rel="alternate" hreflang="'+e(l)+'" href="'+config.domain+route(l==='en'?'':l)+'">').join('\n');
   const feedback=e('mailto:'+config.email+'?subject='+encodeURIComponent(config.name+' — '+row[keys.indexOf('q3')])+'&body='+encodeURIComponent(extra[8]));
   const steps=[[t.step1,t.detail1,t.join,group,'group',groupDone],[t.step2,t.detail2,t.step2,opt,'test',testDone],[t.step3,t.detail3,t.step3,store,'install',installDone]].map(([heading,body,action,url,key,label],i)=>`<li id="step-${key}"><span class="number" aria-hidden="true">0${i+1}</span><h3>${heading}</h3><p>${body}</p><a class="action ${i===1?'primary':''}" href="${url}"${external} data-next-target="${key}">${action}</a><label class="check-step" hidden><input type="checkbox" data-step="${key}"><span>${label}</span></label></li>`).join('');
   const screenshots=art.screenshots.map((img,i)=>`<figure class="store-shot"><a href="${e(img.url)}" target="_blank" rel="noopener noreferrer"><img src="${e(img.url)}" alt="${e(img.alt)}" lang="en" loading="lazy" decoding="async" width="360" height="780"></a><figcaption dir="ltr">${i+1} / ${art.screenshots.length}</figcaption></figure>`).join('');
@@ -192,10 +194,10 @@ export function renderPage(config,catalog,keys,invitationLabels,funnelLabels,art
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${config.kind==='ink'?'#100c1e':'#1b1026'}"><meta name="referrer" content="no-referrer">
-<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${pageUrl}">
+<title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonicalUrl}">
 ${alternate}
 <link rel="alternate" hreflang="x-default" href="${config.domain}/beta/">
-<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${pageUrl}"><meta property="og:image" content="${config.domain+art.graphic.url}"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="${config.domain+art.graphic.url}"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="500"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${config.icon}"><link rel="stylesheet" href="/beta/beta.css"><link rel="stylesheet" href="/beta/funnel.css"><script src="/beta/locale.js" defer></script><script src="/beta/funnel.js" defer></script>
 </head>
 <body class="${config.kind}" data-beta-app="${e(config.pkg)}">

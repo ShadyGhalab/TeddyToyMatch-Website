@@ -122,3 +122,25 @@ test('personal invitation, first-wave testers and optional adventure are localiz
     assert.ok(!html.includes('https://blind-draw-c6ee2.web.app/'));
   }
 });
+
+
+test('English beta alias consolidates on the indexed root without changing language or enrollment links',()=>{
+  const rootUrl=config.domain+'/beta/';
+  const englishAlias=rootUrl+'en/';
+  const sitemap=readFileSync(join(root,'sitemap.xml'),'utf8');
+  assert.ok(sitemap.includes('<loc>'+rootUrl+'</loc>'));
+  assert.ok(!sitemap.includes('<loc>'+englishAlias+'</loc>'));
+  for(const [path,html] of Object.entries(outputs())){
+    const locale=html.match(/<html lang="([^"]+)"/)[1];
+    const canonical=rootUrl+(locale==='en'?'':locale+'/');
+    assert.ok(html.includes('<link rel="canonical" href="'+canonical+'">'),path);
+    assert.ok(html.includes('<meta property="og:url" content="'+canonical+'">'),path);
+    assert.ok(html.includes('<link rel="alternate" hreflang="en" href="'+rootUrl+'">'),path);
+    assert.ok(html.includes('<link rel="alternate" hreflang="x-default" href="'+rootUrl+'">'),path);
+    assert.ok(html.includes('href="/beta/en/"'),path);
+    if(locale!=='en')assert.ok(sitemap.includes('<loc>'+canonical+'</loc>'),path);
+  }
+  const explicit=outputs()[config.prefix+'/en/index.html'];
+  assert.ok(explicit.includes('data-auto-locale="false"'));
+  assert.ok(explicit.includes('data-share href="'+englishAlias+'"'));
+});
